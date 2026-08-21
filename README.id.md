@@ -2,7 +2,7 @@
 
 # 🚀 Multi Agent
 
-**Gunakan 30+ model AI** di GitHub Copilot Chat — **Bawa API Key Sendiri**
+**Gunakan 30+ model AI** di GitHub Copilot Chat â€” **Bawa API Key Sendiri**
 
 <a href="./README.md">
 <img src="https://img.shields.io/badge/English-EN-blue?style=for-the-badge&logo=English" alt="English" />
@@ -20,25 +20,25 @@
 
 ## Apa Ini?
 
-Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model picker Copilot Chat menggunakan pendekatan **Bawa API Key Sendiri (BYOK)**. Kamu membayar langsung ke OpenCode — bukan ke GitHub — dan mendapatkan akses ke model seperti DeepSeek V4, Kimi K3, GLM-5.2, Claude Opus 5, GPT-5.6, Gemini 3.6, dan banyak lagi.
+Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model picker Copilot Chat menggunakan pendekatan **Bawa API Key Sendiri (BYOK)**. Kamu membayar langsung ke OpenCode â€” bukan ke GitHub â€” dan mendapatkan akses ke model seperti DeepSeek V4, Kimi K3, GLM-5.2, Claude Opus 5, GPT-5.6, Gemini 3.6, dan banyak lagi.
 
 **Fitur unggulan:**
 
-- 💸 **Lebih murah dari Copilot Pro+** — Model gratis via OpenCode Zen, atau $10/bulan untuk berlangganan OpenCode Go
-- 🤖 **Agent Mode penuh** — Tool-calling,编辑 file, perintah terminal berfungsi secara native
-- 🧠 **Kontrol thinking** — Level reasoning per-model yang bisa kamu atur
-- 📊 **Pelacakan penggunaan real-time** — Status bar menunjukkan laju langganan
-- 🔌 **Dua provider** — Jalankan OpenCode Go dan Zen secara bersamaan
+- ðŸ’¸ **Lebih murah dari Copilot Pro+** â€” Model gratis via OpenCode Zen, atau $10/bulan untuk berlangganan OpenCode Go
+- ðŸ¤– **Agent Mode penuh** â€” Tool-calling, mengedit file, perintah terminal berfungsi secara native
+- ðŸ§  **Kontrol thinking** â€” Level reasoning per-model yang bisa kamu atur
+- ðŸ“Š **Pelacakan penggunaan real-time** â€” Status bar menunjukkan laju langganan
+- ðŸ”Œ **Dua provider** â€” Jalankan OpenCode Go dan Zen secara bersamaan
 
 ---
 
 ## Persyaratan
 
-| Persyaratan | Minimum | Catatan |
-|-------------|---------|---------|
-| **VS Code** | 1.125+ | Unduh di [code.visualstudio.com](https://code.visualstudio.com/) |
-| **Internet** | Wajib | Untuk pembuatan API key dan pengambilan model |
-| **Akun GitHub** | Tidak wajib | BYOK bisa dipakai tanpa login GitHub |
+| Persyaratan     | Minimum     | Catatan                                                          |
+| --------------- | ----------- | ---------------------------------------------------------------- |
+| **VS Code**     | 1.125+      | Unduh di [code.visualstudio.com](https://code.visualstudio.com/) |
+| **Internet**    | Wajib       | Untuk pembuatan API key dan pengambilan model                    |
+| **Akun GitHub** | Tidak wajib | BYOK bisa dipakai tanpa login GitHub                             |
 
 ---
 
@@ -78,17 +78,17 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 4. **Instal di VS Code:**
 
    - Buka VS Code
-   - Tekan `Ctrl+Shift+P` → ketik **"Extensions: Install from VSIX"**
+   - Tekan `Ctrl+Shift+P` â†’ ketik **"Extensions: Install from VSIX"**
    - Pilih file `.vsix` yang sudah dibuat
    - Reload VS Code jika diminta
 
-> 💡 **Catatan:** Setelah instal dari `.vsix`, update otomatis tidak tersedia. Jalankan `git pull && npm run package` lalu instal ulang untuk update.
+> ðŸ’¡ **Catatan:** Setelah instal dari `.vsix`, update otomatis tidak tersedia. Jalankan `git pull && npm run package` lalu instal ulang untuk update.
 
 ---
 
 ## Mendapatkan API Key
 
-### Opsi A: Model Gratis (OpenCode Zen) — $0
+### Opsi A: Model Gratis (OpenCode Zen) â€” $0
 
 1. Buka **[opencode.ai](https://opencode.ai)**
 2. Daftar atau masuk
@@ -97,18 +97,19 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 
 **Model gratis yang tersedia:**
 
-| Model | Provider |
-|-------|----------|
-| `big-pickle` | Stealth |
-| `deepseek-v4-flash-free` | DeepSeek |
-| `mimo-v2.5-free` | Xiaomi |
-| `hy3-free` | — |
-| `laguna-s-2.1-free` | — |
-| `nemotron-3-ultra-free` | NVIDIA |
+| Model                             | Provider |
+| --------------------------------- | -------- |
+| `big-pickle`                      | Stealth  |
+| `deepseek-v4-flash-free`          | DeepSeek |
+| `mimo-v2.5-free`                  | Xiaomi   |
+| `muse-spark-1.2-contributor-free` | Meta     |
+| `hy3-free`                        | â€”      |
+| `laguna-s-2.1-free`               | â€”      |
+| `nemotron-3-ultra-free`           | NVIDIA   |
 
-> 💡 **Tips:** Isi saldo Zen $20+ untuk meningkatkan rate limit model gratis secara signifikan.
+> ðŸ’¡ **Tips:** Isi saldo Zen $20+ untuk meningkatkan rate limit model gratis secara signifikan.
 
-### Opsi B: Model Berbayar (OpenCode Zen) — Bayar pakai
+### Opsi B: Model Berbayar (OpenCode Zen) â€” Bayar pakai
 
 1. Tambahkan metode pembayaran di [opencode.ai](https://opencode.ai)
 2. Isi saldo akunmu
@@ -116,7 +117,7 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 
 **Membuka akses:** Claude Opus 5, GPT-5.6, Gemini 3.6, dan 20+ model premium lainnya.
 
-### Opsi C: Berlangganan (OpenCode Go) — $10/bulan
+### Opsi C: Berlangganan (OpenCode Go) â€” $10/bulan
 
 1. Berlangganan di **[opencode.ai/go](https://opencode.ai)**
 2. Salin **API key Go** milikmu
@@ -129,7 +130,7 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 
 1. Buka **Copilot Chat** (`Ctrl+Shift+I` / `Cmd+Shift+I`)
 2. Klik **model picker** (nama model saat ini di bagian atas)
-3. Klik **"Add Models…"**
+3. Klik **"Add Modelsâ€¦"**
 4. Pilih **OpenCode Go** atau **OpenCode Zen**
 5. Tekan **Enter** untuk menerima nama group default
 6. **Tempel API key** kamu saat diminta
@@ -143,7 +144,7 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 1. Di Copilot Chat, klik **model picker**
 2. Pilih **model OpenCode** (contoh: `deepseek-v4-flash-free`)
 3. Ketik pesanmu dan tekan **Enter**
-4. Selesai! 🎉
+4. Selesai! ðŸŽ‰
 
 ---
 
@@ -155,12 +156,12 @@ Ketik di panel Copilot Chat. Model OpenCode yang dipilih akan merespons dengan d
 
 ### Agent Mode (Tool Calling)
 
-Model OpenCode mendukung **Agent Mode penuh** — mereka bisa:
+Model OpenCode mendukung **Agent Mode penuh** â€” mereka bisa:
 
-- 📄 Membaca dan mengedit file
-- 🔍 Mencari di codebase
-- 💻 Menjalankan perintah terminal
-- 🧩 Menggunakan tools MCP
+- ðŸ“„ Membaca dan mengedit file
+- ðŸ” Mencari di codebase
+- ðŸ’» Menjalankan perintah terminal
+- ðŸ§© Menggunakan tools MCP
 
 Cukup jelaskan apa yang ingin dilakukan, dan model akan menggunakan tools untuk menyelesaikannya.
 
@@ -177,15 +178,17 @@ Klik **nama model** di panel chat untuk berganti model kapan saja:
 
 Berbagai model mendukung kontrol reasoning:
 
-| Model Family | Pengaturan | Opsi |
-|--------------|-----------|------|
-| DeepSeek | `opencodego.thinking.deepseek` | `off` / `low` / `medium` / `high` / `max` |
-| Qwen | `opencodego.thinking.qwen` | `auto` / `on` / `off` |
-| Kimi | `opencodego.thinking.kimi` | `on` / `off` |
-| MiniMax | `opencodego.thinking.minimax` | `on` / `off` |
-| MiMo | `opencodego.thinking.mimo` | `off` / `low` / `medium` / `high` |
+| Model Family | Pengaturan                     | Opsi                                        |
+| ------------ | ------------------------------ | ------------------------------------------- |
+| DeepSeek     | `opencodego.thinking.deepseek` | `off` / `low` / `medium` / `high` / `max`   |
+| Qwen         | `opencodego.thinking.qwen`     | `auto` / `on` / `off`                       |
+| Kimi         | `opencodego.thinking.kimi`     | `on` / `off`                                |
+| MiniMax      | `opencodego.thinking.minimax`  | `on` / `off`                                |
+| MiMo         | `opencodego.thinking.mimo`     | `off` / `low` / `medium` / `high`           |
+| OpenAI       | `opencodego.thinking.openai`   | `off` / `low` / `medium` / `high` / `xhigh` |
+| Muse         | `opencodego.thinking.muse`     | `off` / `low` / `medium` / `high` / `xhigh` |
 
-Jalankan `OpenCode: Set Thinking Effort…` dari Command Palette untuk mengatur.
+Jalankan `OpenCode: Set Thinking Effortâ€¦` dari Command Palette untuk mengatur.
 
 ### Pantau Penggunaan
 
@@ -195,14 +198,14 @@ Jalankan `OpenCode: Set Thinking Effort…` dari Command Palette untuk mengatur.
 
 ### Manajemen Profil (Multi-Akun)
 
-Ekstensi ini mendukung **multi-profile** — kamu bisa punya beberapa akun Go/Zen terpisah dengan pelacakan penggunaan masing-masing.
+Ekstensi ini mendukung **multi-profile** â€” kamu bisa punya beberapa akun Go/Zen terpisah dengan pelacakan penggunaan masing-masing.
 
 #### Tambah Profil Baru
 
 Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
 
-1. Buka **Language Models** (ikon Manage di sidebar Copilot, atau `Ctrl+Shift+I` → ikon gear)
-2. Klik **Add Models…**
+1. Buka **Language Models** (ikon Manage di sidebar Copilot, atau `Ctrl+Shift+I` â†’ ikon gear)
+2. Klik **Add Modelsâ€¦**
 3. Pilih **OpenCode Go** atau **OpenCode Zen**
 4. Tempel **API key baru** dari akun berbeda
 5. Pilih model yang ingin diaktifkan
@@ -212,13 +215,13 @@ Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
 
 #### Ganti Profil
 
-**Cara 1 — Status Bar:**
+**Cara 1 â€” Status Bar:**
 
 - Klik indikator penggunaan di **status bar** (contoh: `Go: 27%·62%·75%`)
 - Daftar semua profil akan muncul
 - Klik profil yang ingin digunakan
 
-**Cara 2 — Command Palette:**
+**Cara 2 â€” Command Palette:**
 
 1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
 2. Ketik **"OpenCode Go: Show Usage Quick Pick"**
@@ -237,17 +240,17 @@ Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
 3. Pilih profil yang ingin dihapus
 4. Konfirmasi penghapusan
 
-> ⚠️ **Peringatan:** Menghapus profil akan menghapus semua data penggunaan dan API key yang terkait. Tindakan ini tidak bisa dibatalkan.
+> âš ï¸ **Peringatan:** Menghapus profil akan menghapus semua data penggunaan dan API key yang terkait. Tindakan ini tidak bisa dibatalkan.
 
 #### Cara Kerja Multi-Profil
 
-| Fitur | Penjelasan |
-|-------|-----------|
-| **Storage terpisah** | Setiap profil punya namespace `globalState` sendiri |
-| **Pelacakan penggunaan** | Profil A dan B punya data penggunaan masing-masing |
-| **Auto-switch** | Status bar mengikuti model yang terakhir dipakai |
-| **QuickPick** | Klik status bar untuk melihat & beralih profil |
-| **SQLite** | Dengan 2+ profil, data `opencode.db` (bersama) tidak digunakan |
+| Fitur                    | Penjelasan                                                     |
+| ------------------------ | -------------------------------------------------------------- |
+| **Storage terpisah**     | Setiap profil punya namespace `globalState` sendiri            |
+| **Pelacakan penggunaan** | Profil A dan B punya data penggunaan masing-masing             |
+| **Auto-switch**          | Status bar mengikuti model yang terakhir dipakai               |
+| **QuickPick**            | Klik status bar untuk melihat & beralih profil                 |
+| **SQLite**               | Dengan 2+ profil, data `opencode.db` (bersama) tidak digunakan |
 
 ### Vision Proxy (Lihat Gambar)
 
@@ -259,22 +262,24 @@ Model teks-only bisa "melihat" gambar melalui vision proxy:
 
 ### Kelola Provider
 
-- `OpenCode Go: Remove/Re-add Provider` — sembunyikan/tampilkan Go dari semua picker
-- `OpenCode Zen: Remove/Re-add Provider` — sembunyikan/tampilkan Zen dari semua picker
+- `OpenCode Go: Remove/Re-add Provider` â€” sembunyikan/tampilkan Go dari semua picker
+- `OpenCode Zen: Remove/Re-add Provider` â€” sembunyikan/tampilkan Zen dari semua picker
 - API key tetap tersimpan saat kamu menambah ulang
 
 ---
 
 ## Pengaturan Penting
 
-| Pengaturan | Default | Deskripsi |
-|-----------|---------|-----------|
-| `opencodego.freeOnly` | `true` | Tampilkan hanya model Zen gratis |
-| `opencodego.temperature` | `0.2` | Suhu sampling |
-| `opencodego.maxTokens` | `0` | Maks token output (0 = otomatis) |
-| `opencodego.requestTimeoutSeconds` | `600` | Batas waktu request |
-| `opencodego.agentsWindow` | `true` | Aktifkan di Agents window |
-| `opencodego.stripThinkTags` | `auto` | Hapus tag `<think>` |
+| Pengaturan                         | Default | Deskripsi                        |
+| ---------------------------------- | ------- | -------------------------------- |
+| `opencodego.freeOnly`              | `true`  | Tampilkan hanya model Zen gratis |
+| `opencodego.temperature`           | `0.2`   | Suhu sampling                    |
+| `opencodego.maxTokens`             | `0`     | Maks token output (0 = otomatis) |
+| `opencodego.requestTimeoutSeconds` | `600`   | Batas waktu request              |
+| `opencodego.agentsWindow`          | `true`  | Aktifkan di Agents window        |
+| `opencodego.stripThinkTags`        | `auto`  | Hapus tag `<think>`              |
+| `opencodego.apiBaseUrl`            | â€”     | URL base API Go custom           |
+| `opencodezen.apiBaseUrl`           | â€”     | URL base API Zen custom          |
 
 ---
 
@@ -289,19 +294,19 @@ Model teks-only bisa "melihat" gambar melalui vision proxy:
 <details>
 <summary><b>Apakah benar-benar gratis?</b></summary>
 
-**Ya**, dengan model gratis OpenCode Zen. Tidak perlu saldo. Rate limit rendah tanpa saldo — tambah $20+ untuk meningkatkannya secara signifikan.
+**Ya**, dengan model gratis OpenCode Zen. Tidak perlu saldo. Rate limit rendah tanpa saldo â€” tambah $20+ untuk meningkatkannya secara signifikan.
 </details>
 
 <details>
 <summary><b>Bisakah pakai Go dan Zen sekaligus?</b></summary>
 
-**Bisa!** Mereka adalah grup provider terpisah. Tambahkan keduanya via Language Models → Add Models, dan beralih di picker.
+**Bisa!** Mereka adalah grup provider terpisah. Tambahkan keduanya via Language Models â†’ Add Models, dan beralih di picker.
 </details>
 
 <details>
 <summary><b>Apakah Agent Mode berfungsi?</b></summary>
 
-**Ya — sepenuhnya.** Tool-calling berfungsi native dengan semua model OpenCode.
+**Ya â€” sepenuhnya.** Tool-calling berfungsi native dengan semua model OpenCode.
 </details>
 
 <details>
@@ -309,10 +314,11 @@ Model teks-only bisa "melihat" gambar melalui vision proxy:
 
 Lihat bagian **[Manajemen Profil](#manajemen-profil-multi-akun)** di atas. Ringkasnya:
 
-- **Tambah:** Tambah API key baru via Language Models → Add Models
-- **Ganti:** Klik indikator penggunaan di status bar → pilih profil
+- **Tambah:** Tambah API key baru via Language Models â†’ Add Models
+- **Ganti:** Klik indikator penggunaan di status bar â†’ pilih profil
 - **Ganti nama:** `OpenCode Go: Rename Active Profile`
 - **Hapus:** `OpenCode Go: Delete Profile`
+
 </details>
 
 <details>
@@ -325,10 +331,10 @@ Lihat bagian **[Manajemen Profil](#manajemen-profil-multi-akun)** di atas. Ringk
 
 ## Tautan
 
-- 📦 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat)
-- 🐛 [Lapor Bug](https://github.com/techwiz37/copi-code/issues)
-- 💬 [Diskusi](https://github.com/techwiz37/copi-code/discussions)
-- 📖 [Repo Asal](https://github.com/ltmoerdani/opencode-copilot-chat)
+- ðŸ“¦ [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat)
+- ðŸ› [Lapor Bug](https://github.com/techwiz37/copi-code/issues)
+- ðŸ’¬ [Diskusi](https://github.com/techwiz37/copi-code/discussions)
+- ðŸ“– [Repo Asal](https://github.com/ltmoerdani/opencode-copilot-chat)
 
 ---
 
@@ -338,7 +344,7 @@ Lihat bagian **[Manajemen Profil](#manajemen-profil-multi-akun)** di atas. Ringk
 
 ---
 
-[MIT](./LICENSE) © 2026
+[MIT](./LICENSE) Â© 2026
 
 OpenCode adalah merek dagang dari [opencode.ai](https://opencode.ai). Proyek ini independen dan tidak berafiliasi dengan GitHub, Microsoft, Anthropic, OpenAI, Google, atau penyedia model mana pun.
 

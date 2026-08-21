@@ -30,14 +30,14 @@ function percentColor(pct: number): string {
   return "🟢";
 }
 
-/** Status bar label: e.g. "Go: 27%·62%·75%" */
+/** Status bar label: e.g. "USAGE: 27% • 62% • 75% | Pribadi" */
 export function formatGoUsageStatusBarText(summary: UsageSummary): string {
-  if (!summary.hasData) return "OpenCode Go";
+  if (!summary.hasData) return "Ai by Techwiz";
   const s = summary.session.percent;
   const w = summary.weekly.percent;
   const m = summary.monthly.percent;
   const warn = s >= 80 || w >= 80 || m >= 80 ? " $(warning)" : "";
-  return `Go: ${String(s)}%·${String(w)}%·${String(m)}%${warn}`;
+  return `USAGE: ${String(s)}% • ${String(w)}% • ${String(m)}%${warn}`;
 }
 
 /** Build Quick Pick items for the usage panel */

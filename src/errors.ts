@@ -156,7 +156,7 @@ function classifyRateLimit(apiError: ParsedApiError, status: number): string {
   const code = `${apiError.code ?? ""} ${apiError.type ?? ""} ${apiError.message ?? ""}`.toLowerCase();
   const compactCode = compactErrorCode(code);
   if (compactCode.includes("gosubscriptionrollinglimitexceeded")) {
-    return "5-hour OpenCode Go usage limit reached";
+    return "5-hour Techwiz Stats usage limit reached";
   }
   if (compactCode.includes("gosubscriptionweeklylimitexceeded")) {
     return "weekly OpenCode Go usage limit reached";

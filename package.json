@@ -64,71 +64,75 @@
     "commands": [
       {
         "command": "opencodego.manage",
-        "title": "OpenCode Go: Manage Provider"
+        "title": "Multi Agent • OpenCode Go: Kelola Provider"
       },
       {
         "command": "opencodego.toggleProvider",
-        "title": "OpenCode Go: Remove/Re-add Provider in Language Models"
+        "title": "Multi Agent • OpenCode Go: Sembunyikan / Tampilkan di Language Models"
       },
       {
         "command": "opencodego.refreshModels",
-        "title": "OpenCode Go: Refresh Models"
+        "title": "Multi Agent • OpenCode Go: Muat Ulang Model"
       },
       {
         "command": "opencodego.configureUtilityModels",
-        "title": "OpenCode: Configure Utility Models"
+        "title": "Multi Agent • OpenCode: Atur Model Utilitas"
       },
       {
         "command": "opencodego.diagnostics",
-        "title": "OpenCode Go: Diagnostics"
+        "title": "Multi Agent • OpenCode Go: Diagnostik"
       },
       {
         "command": "opencodezen.diagnostics",
-        "title": "OpenCode Zen: Diagnostics"
+        "title": "Multi Agent • OpenCode Zen: Diagnostik"
       },
       {
         "command": "opencodezen.manage",
-        "title": "OpenCode Zen: Manage Provider"
+        "title": "Multi Agent • OpenCode Zen: Kelola Provider"
       },
       {
         "command": "opencodezen.toggleProvider",
-        "title": "OpenCode Zen: Remove/Re-add Provider in Language Models"
+        "title": "Multi Agent • OpenCode Zen: Sembunyikan / Tampilkan di Language Models"
       },
       {
         "command": "opencodezen.refreshModels",
-        "title": "OpenCode Zen: Refresh Models"
+        "title": "Multi Agent • OpenCode Zen: Muat Ulang Model"
       },
       {
         "command": "opencodego.modelPickerDiagnostics",
-        "title": "OpenCode: Model Picker Diagnostics"
+        "title": "Multi Agent • OpenCode: Diagnostik Pemilih Model"
       },
       {
         "command": "opencodego.setThinkingEffort",
-        "title": "OpenCode: Set Thinking Effort..."
+        "title": "Multi Agent • OpenCode: Atur Daya Pikir…"
       },
       {
         "command": "opencodego.showUsageDetails",
-        "title": "OpenCode Go: Show Usage Details"
+        "title": "Multi Agent • OpenCode Go: Lihat Detail Penggunaan"
       },
       {
         "command": "opencodego.setUsageTargets",
-        "title": "OpenCode Go: Set Usage Targets…"
+        "title": "Multi Agent • OpenCode Go: Atur Target Penggunaan…"
       },
       {
         "command": "opencodego.showUsageQuickPick",
-        "title": "OpenCode Go: Show Usage Quick Pick"
+        "title": "Multi Agent • OpenCode Go: Ringkasan Penggunaan"
       },
       {
-        "command": "opencodego.renameActiveProfile",
-        "title": "OpenCode Go: Rename Active Profile"
+        "command": "opencodego.switchProfile",
+        "title": "Multi Agent • Switch Profile OpenCode Go"
       },
       {
-        "command": "opencodego.deleteProfile",
-        "title": "OpenCode Go: Delete Profile"
+        "command": "opencodego.addProfile",
+        "title": "Multi Agent • Add Profile OpenCode Go"
+      },
+      {
+        "command": "opencodego.changeKey",
+        "title": "Multi Agent • Change Key OpenCode Go"
       },
       {
         "command": "opencodego.configureVisionProxy",
-        "title": "OpenCode Go: Configure Vision Proxy"
+        "title": "Multi Agent • OpenCode Go: Atur Proksi Vision"
       }
     ],
     "configuration": {

@@ -34,11 +34,11 @@ Multi Agent is a VS Code extension that adds **30+ AI models** to the Copilot Ch
 
 ## Prerequisites
 
-| Requirement | Minimum | Notes |
-|-------------|---------|-------|
-| **VS Code** | 1.125+ | Download at [code.visualstudio.com](https://code.visualstudio.com/) |
-| **Internet** | Required | For API key generation and model fetching |
-| **GitHub Account** | Not required | BYOK works without GitHub sign-in |
+| Requirement        | Minimum      | Notes                                                               |
+| ------------------ | ------------ | ------------------------------------------------------------------- |
+| **VS Code**        | 1.125+       | Download at [code.visualstudio.com](https://code.visualstudio.com/) |
+| **Internet**       | Required     | For API key generation and model fetching                           |
+| **GitHub Account** | Not required | BYOK works without GitHub sign-in                                   |
 
 ---
 
@@ -97,14 +97,15 @@ Multi Agent is a VS Code extension that adds **30+ AI models** to the Copilot Ch
 
 **Free models available:**
 
-| Model | Provider |
-|-------|----------|
-| `big-pickle` | Stealth |
-| `deepseek-v4-flash-free` | DeepSeek |
-| `mimo-v2.5-free` | Xiaomi |
-| `hy3-free` | — |
-| `laguna-s-2.1-free` | — |
-| `nemotron-3-ultra-free` | NVIDIA |
+| Model                             | Provider |
+| --------------------------------- | -------- |
+| `big-pickle`                      | Stealth  |
+| `deepseek-v4-flash-free`          | DeepSeek |
+| `mimo-v2.5-free`                  | Xiaomi   |
+| `muse-spark-1.2-contributor-free` | Meta     |
+| `hy3-free`                        | —        |
+| `laguna-s-2.1-free`               | —        |
+| `nemotron-3-ultra-free`           | NVIDIA   |
 
 > 💡 **Tip:** Adding $20+ to your Zen balance significantly improves rate limits on free models.
 
@@ -177,13 +178,15 @@ Click the **model name** in the chat panel to switch between models at any time:
 
 Different model families support reasoning controls:
 
-| Model Family | Setting | Options |
-|--------------|---------|---------|
-| DeepSeek | `opencodego.thinking.deepseek` | `off` / `low` / `medium` / `high` / `max` |
-| Qwen | `opencodego.thinking.qwen` | `auto` / `on` / `off` |
-| Kimi | `opencodego.thinking.kimi` | `on` / `off` |
-| MiniMax | `opencodego.thinking.minimax` | `on` / `off` |
-| MiMo | `opencodego.thinking.mimo` | `off` / `low` / `medium` / `high` |
+| Model Family | Setting                        | Options                                     |
+| ------------ | ------------------------------ | ------------------------------------------- |
+| DeepSeek     | `opencodego.thinking.deepseek` | `off` / `low` / `medium` / `high` / `max`   |
+| Qwen         | `opencodego.thinking.qwen`     | `auto` / `on` / `off`                       |
+| Kimi         | `opencodego.thinking.kimi`     | `on` / `off`                                |
+| MiniMax      | `opencodego.thinking.minimax`  | `on` / `off`                                |
+| MiMo         | `opencodego.thinking.mimo`     | `off` / `low` / `medium` / `high`           |
+| OpenAI       | `opencodego.thinking.openai`   | `off` / `low` / `medium` / `high` / `xhigh` |
+| Muse         | `opencodego.thinking.muse`     | `off` / `low` / `medium` / `high` / `xhigh` |
 
 Run `OpenCode: Set Thinking Effort…` from the Command Palette to configure.
 
@@ -241,13 +244,13 @@ Each new API key automatically creates a new profile:
 
 #### How Multi-Profile Works
 
-| Feature | Description |
-|---------|-------------|
-| **Separate storage** | Each profile has its own `globalState` namespace |
-| **Usage tracking** | Profile A and B have independent usage data |
-| **Auto-switch** | Status bar follows the last model you used |
-| **QuickPick** | Click status bar to view and switch profiles |
-| **SQLite** | With 2+ profiles, shared `opencode.db` data is not used |
+| Feature              | Description                                             |
+| -------------------- | ------------------------------------------------------- |
+| **Separate storage** | Each profile has its own `globalState` namespace        |
+| **Usage tracking**   | Profile A and B have independent usage data             |
+| **Auto-switch**      | Status bar follows the last model you used              |
+| **QuickPick**        | Click status bar to view and switch profiles            |
+| **SQLite**           | With 2+ profiles, shared `opencode.db` data is not used |
 
 ### Vision Proxy (See Images)
 
@@ -267,14 +270,16 @@ Text-only models can "see" images via a vision proxy:
 
 ## Key Settings
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `opencodego.freeOnly` | `true` | Show only free Zen models |
-| `opencodego.temperature` | `0.2` | Sampling temperature |
-| `opencodego.maxTokens` | `0` | Max output tokens (0 = auto) |
-| `opencodego.requestTimeoutSeconds` | `600` | Request timeout |
-| `opencodego.agentsWindow` | `true` | Enable in Agents window |
-| `opencodego.stripThinkTags` | `auto` | Strip `<think>` tags |
+| Setting                            | Default | Description                  |
+| ---------------------------------- | ------- | ---------------------------- |
+| `opencodego.freeOnly`              | `true`  | Show only free Zen models    |
+| `opencodego.temperature`           | `0.2`   | Sampling temperature         |
+| `opencodego.maxTokens`             | `0`     | Max output tokens (0 = auto) |
+| `opencodego.requestTimeoutSeconds` | `600`   | Request timeout              |
+| `opencodego.agentsWindow`          | `true`  | Enable in Agents window      |
+| `opencodego.stripThinkTags`        | `auto`  | Strip `<think>` tags         |
+| `opencodego.apiBaseUrl`            | —       | Custom Go API base URL       |
+| `opencodezen.apiBaseUrl`           | —       | Custom Zen API base URL      |
 
 ---
 
@@ -313,6 +318,7 @@ See the **[Profile Management](#profile-management-multi-account)** section abov
 - **Switch:** Click status bar usage indicator → pick profile
 - **Rename:** `OpenCode Go: Rename Active Profile`
 - **Delete:** `OpenCode Go: Delete Profile`
+
 </details>
 
 <details>

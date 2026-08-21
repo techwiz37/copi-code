@@ -291,8 +291,8 @@ export function resetUsageStatusBar(): void {
     return;
   }
 
-  usageStatusBarItem.text = "OpenCode";
-  usageStatusBarItem.tooltip = "OpenCode usage summary";
+  usageStatusBarItem.text = "Ai by Techwiz";
+  usageStatusBarItem.tooltip = "Ai by Techwiz — usage summary";
   usageStatusBarItem.show();
 }
 
@@ -332,7 +332,7 @@ export function refreshGoUsageStatusBar(): void {
   if (!goUsageStatusBarItem) return;
   const tracker = activeGoUsageTracker();
   if (!tracker) {
-    goUsageStatusBarItem.text = "OpenCode Go";
+    goUsageStatusBarItem.text = "Ai by Techwiz";
     goUsageStatusBarItem.tooltip = new vscode.MarkdownString("");
     goUsageStatusBarItem.show();
     return;
@@ -340,7 +340,8 @@ export function refreshGoUsageStatusBar(): void {
   const s = tracker.getSummary();
   const activeProfile = findProfile(profilesCache, activeProfileFingerprint);
   const baseText = formatGoUsageStatusBarText(s);
-  goUsageStatusBarItem.text = activeProfile && profilesCache.length > 1 ? `${baseText} [${activeProfile.label}]` : baseText;
+  const profileName = activeProfile?.label;
+  goUsageStatusBarItem.text = profileName ? `${baseText} | ${profileName}` : baseText;
   goUsageStatusBarItem.tooltip = buildUsageTooltip(s);
   goUsageStatusBarItem.show();
   updateWebviewContent();
@@ -397,8 +398,8 @@ export function showUsageWebview(context: vscode.ExtensionContext): void {
         case "setTargets":
           void vscode.commands.executeCommand("opencodego.setUsageTargets");
           break;
-        case "renameProfile":
-          void vscode.commands.executeCommand("opencodego.renameActiveProfile");
+        case "switchProfile":
+          void vscode.commands.executeCommand("opencodego.switchProfile");
           break;
         case "window": {
           const days = Number((message as { days?: unknown }).days);
@@ -483,7 +484,7 @@ function usageWebviewData(): Record<string, unknown> | undefined {
   ];
 
   return {
-    profile: activeProfile?.label ?? "OpenCode Go",
+    profile: activeProfile?.label ?? "Techwiz Stats",
     showRename: nonLegacyCount(profilesCache) > 0,
     windowDays,
     completions,
@@ -1067,7 +1068,7 @@ function usageWebviewHtml(profileLabel: string): string {
         // buttons -> extension host
         var refreshBtn = document.getElementById('btnRefresh');
         document.getElementById('btnTargets').addEventListener('click', function () { vscode.postMessage({ type: 'setTargets' }); });
-        document.getElementById('btnRename').addEventListener('click', function () { vscode.postMessage({ type: 'renameProfile' }); });
+        document.getElementById('btnRename').addEventListener('click', function () { vscode.postMessage({ type: 'switchProfile' }); });
         refreshBtn.addEventListener('click', function () {
           refreshBtn.textContent = 'Refreshing\u2026';
           vscode.postMessage({ type: 'refresh' });
@@ -1125,11 +1126,11 @@ function buildUsageTooltip(s: ReturnType<GoUsageTracker["getSummary"]>): vscode.
   md.supportHtml = true;
   md.isTrusted = true;
   const activeProfile = findProfile(profilesCache, activeProfileFingerprint);
-  const profileLabel = activeProfile?.label ?? "OpenCode Go";
+  const profileLabel = activeProfile?.label ?? "Techwiz Stats";
 
-  // The hover shows the summary card only; Set spent targets / Rename are
+  // The hover shows the summary card only; Set spent targets / Switch profile are
   // available from the Command Palette (opencodego.setUsageTargets,
-  // opencodego.renameActiveProfile).
+  // opencodego.switchProfile).
   md.appendMarkdown(`<img alt="Go usage summary" src="${usageTooltipSvgDataUri(s, profileLabel)}" width="440">`);
   return md;
 }
@@ -1147,7 +1148,7 @@ export async function showUsageTargetEditor(tracker: GoUsageTracker): Promise<Us
 
   // Ask for session spent (pre-filled with current tracked value)
   const sessionStr = await vscode.window.showInputBox({
-    title: "OpenCode Go — Session Spent",
+    title: "Techwiz Stats — Session Spent",
     prompt: `Total spent in the 5-hour rolling window (limit: $${String(GO_LIMITS.session)}).`,
     placeHolder: "e.g. 3.50",
     value: summary.session.spent.toFixed(2),
@@ -1163,7 +1164,7 @@ export async function showUsageTargetEditor(tracker: GoUsageTracker): Promise<Us
 
   // Ask for weekly spent (pre-filled)
   const weeklyStr = await vscode.window.showInputBox({
-    title: "OpenCode Go — Weekly Spent",
+    title: "Techwiz Stats — Weekly Spent",
     prompt: `Total spent this week Mon–Mon UTC (limit: $${String(GO_LIMITS.weekly)}).`,
     placeHolder: "e.g. 12.00",
     value: summary.weekly.spent.toFixed(2),
@@ -1179,7 +1180,7 @@ export async function showUsageTargetEditor(tracker: GoUsageTracker): Promise<Us
 
   // Ask for monthly spent (pre-filled)
   const monthlyStr = await vscode.window.showInputBox({
-    title: "OpenCode Go — Monthly Spent",
+    title: "Techwiz Stats — Monthly Spent",
     prompt: `Total spent this month (limit: $${String(GO_LIMITS.monthly)}).`,
     placeHolder: "e.g. 25.00",
     value: summary.monthly.spent.toFixed(2),
@@ -1195,7 +1196,7 @@ export async function showUsageTargetEditor(tracker: GoUsageTracker): Promise<Us
 
   // Ask for monthly reset day (1-31) — pre-filled
   const monthlyDayStr = await vscode.window.showInputBox({
-    title: "OpenCode Go — Monthly Reset Day",
+    title: "Techwiz Stats — Monthly Reset Day",
     prompt: "Day of month when monthly usage resets (1-31). Press Enter to keep current.",
     placeHolder: "e.g. 10",
     value: summary.monthly.resetsAt.getUTCDate().toString(),
@@ -1210,7 +1211,7 @@ export async function showUsageTargetEditor(tracker: GoUsageTracker): Promise<Us
 
   // Ask for monthly reset hour (0-23 UTC) — pre-filled
   const monthlyHourStr = await vscode.window.showInputBox({
-    title: "OpenCode Go — Monthly Reset Hour",
+    title: "Techwiz Stats — Monthly Reset Hour",
     prompt: "Hour (UTC, 0-23) when monthly usage resets. Press Enter to keep current.",
     placeHolder: "e.g. 0",
     value: summary.monthly.resetsAt.getUTCHours().toString(),
@@ -1255,7 +1256,7 @@ function buildUsageTooltipSvg(s: _UsageSummary, profileLabel?: string): string {
   const line = "#333333";
   const font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
-  const svgTitle = escapeHtml(profileLabel ? `${profileLabel} - Usage` : "OpenCode Go - Usage");
+  const svgTitle = escapeHtml(profileLabel ? `${profileLabel} - Usage` : "Techwiz Stats - Usage");
   const noDataMsg = s.hasData ? null : nonLegacyCount(profilesCache) > 0 ? "No data yet for this profile." : "No usage data yet.";
 
   const text = (value: string, x: number, y: number, size: number, weight = 400, color = fg, anchor: "start" | "end" = "start"): string =>

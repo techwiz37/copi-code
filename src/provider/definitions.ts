@@ -75,8 +75,8 @@ function providerVariant(
 export const PROVIDERS: Record<ProviderDefinition["vendor"], ProviderDefinition> = (() => {
   const go: ProviderDefinition = {
     vendor: GO_VENDOR,
-    displayName: "OpenCode Go",
-    modelNamePrefix: "OpenCode Go",
+    displayName: "Multi Agent",
+    modelNamePrefix: "Multi Agent",
     modelsUrl: "https://opencode.ai/zen/go/v1/models",
     chatCompletionsUrl: "https://opencode.ai/zen/go/v1/chat/completions",
     messagesUrl: "https://opencode.ai/zen/go/v1/messages",
@@ -165,7 +165,7 @@ export const PROVIDERS: Record<ProviderDefinition["vendor"], ProviderDefinition>
   return {
     [GO_VENDOR]: go,
     [ZEN_VENDOR]: zen,
-    [AGENT_GO_VENDOR]: { ...providerVariant(go, AGENT_GO_VENDOR, "OpenCode Go (Agents)"), isAgentVariant: true, baseVendor: GO_VENDOR },
+    [AGENT_GO_VENDOR]: { ...providerVariant(go, AGENT_GO_VENDOR, "Multi Agent (Agents)"), isAgentVariant: true, baseVendor: GO_VENDOR },
     [AGENT_ZEN_VENDOR]: {
       ...providerVariant(zen, AGENT_ZEN_VENDOR, "OpenCode Zen (Agents)"),
       isAgentVariant: true,

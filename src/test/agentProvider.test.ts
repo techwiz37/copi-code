@@ -6,7 +6,7 @@ describe("providerVariant", () => {
   it("preserves configured endpoints and marks the provider as an agent variant", () => {
     const base = {
       vendor: "opencodego",
-      displayName: "OpenCode Go",
+      displayName: "Multi Agent",
       baseUrl: "https://example.test/custom/v1",
       modelsUrl: "https://example.test/custom/v1/models",
       chatCompletionsUrl: "https://example.test/custom/v1/chat/completions",
@@ -14,7 +14,7 @@ describe("providerVariant", () => {
       responsesUrl: "https://example.test/custom/v1/responses",
     };
 
-    const agent = providerVariant(base, "opencodego-agent", "OpenCode Go (Agents)", "opencodego");
+    const agent = providerVariant(base, "opencodego-agent", "Multi Agent (Agents)", "opencodego");
 
     assert.equal(agent.isAgentVariant, true);
     assert.equal(agent.baseVendor, "opencodego");

@@ -130,7 +130,7 @@ describe("analyzeHttp400ForRetry — context overflow", () => {
 });
 
 describe("analyzeHttp400ForRetry — upstream completion cap (#171)", () => {
-  it("caps max_tokens to the limit reported by OpenCode Go", () => {
+  it("caps max_tokens to the limit reported by Techwiz Stats", () => {
     const body = { model: "deepseek-v4-flash", max_tokens: 384_000 };
     const result = analyzeHttp400ForRetry(
       "bad request: max_tokens is too large: 384000. This model supports at most 131072 completion tokens.",
