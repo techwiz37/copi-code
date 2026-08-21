@@ -129,6 +129,58 @@
       {
         "command": "opencodego.configureVisionProxy",
         "title": "OpenCode Go: Configure Vision Proxy"
+      },
+      {
+        "command": "opencodego.multiUser.showDashboard",
+        "title": "OpenCode: Multi-User Dashboard"
+      },
+      {
+        "command": "opencodego.multiUser.createUser",
+        "title": "OpenCode: Create User"
+      },
+      {
+        "command": "opencodego.multiUser.deleteUser",
+        "title": "OpenCode: Delete User"
+      },
+      {
+        "command": "opencodego.multiUser.switchUser",
+        "title": "OpenCode: Switch Active User"
+      },
+      {
+        "command": "opencodego.multiUser.addApiKey",
+        "title": "OpenCode: Add API Key"
+      },
+      {
+        "command": "opencodego.multiUser.deleteApiKey",
+        "title": "OpenCode: Delete API Key"
+      },
+      {
+        "command": "opencodego.multiUser.createTeam",
+        "title": "OpenCode: Create Team"
+      },
+      {
+        "command": "opencodego.multiUser.addToTeam",
+        "title": "OpenCode: Add User to Team"
+      },
+      {
+        "command": "opencodego.multiUser.removeFromTeam",
+        "title": "OpenCode: Remove User from Team"
+      },
+      {
+        "command": "opencodego.multiUser.showAllUsersUsage",
+        "title": "OpenCode: Show All Users Usage"
+      },
+      {
+        "command": "opencodego.multiUser.showTeamUsage",
+        "title": "OpenCode: Show Team Usage"
+      },
+      {
+        "command": "opencodego.multiUser.syncAllUsage",
+        "title": "OpenCode: Sync All Users Usage"
+      },
+      {
+        "command": "opencodego.multiUser.migrateSingleUser",
+        "title": "OpenCode: Migrate to Multi-User"
       }
     ],
     "configuration": {
@@ -452,6 +504,28 @@
           ],
           "default": "off",
           "markdownDescription": "Thinking mode for Muse Spark models (`muse-spark-1.2-contributor`, `muse-spark-1.2-contributor-free`). Maps to the Responses API `reasoning.effort` field. Higher effort increases reasoning depth and may increase latency and usage."
+        },
+        "opencodego.multiUser.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Enable multi-user support. When enabled, you can manage multiple API keys, users, and teams with aggregated statistics."
+        },
+        "opencodego.multiUser.showTeamStats": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show team-level statistics in the usage dashboard when multi-user mode is enabled."
+        },
+        "opencodego.multiUser.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Automatically sync server usage for all users in the background."
+        },
+        "opencodego.multiUser.syncIntervalSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 60,
+          "maximum": 3600,
+          "markdownDescription": "How often to sync server usage for all users (in seconds). Only applies when auto-sync is enabled."
         }
       }
     },

@@ -4,6 +4,7 @@ import { ensureAgentsWindowSupport, revertAgentsWindowSupport, warmModelPickerMe
 import { showModelPickerDiagnostics } from "./commands/diagnostics";
 import { showThinkingEffortPicker } from "./commands/thinkingPicker";
 import { configureUtilityModels, toggleProviderEnabled } from "./commands/providers";
+import { registerMultiUserCommands } from "./commands/multiUserCommands";
 import {
   ACTIVE_PROFILE_EXPLICIT_KEY,
   CONFIG_SECTION,
@@ -18,6 +19,7 @@ import {
   secretKeyFor,
 } from "./config";
 import { GoUsageTracker } from "./usage/tracker";
+import { MultiUserManager } from "./usage/multiUserManager";
 import { buildUsageQuickPickItems } from "./usage/formatting";
 import { PROVIDERS } from "./provider/definitions";
 import { OpenCodeProvider } from "./provider/OpenCodeProvider";
@@ -411,6 +413,29 @@ export function activate(context: vscode.ExtensionContext) {
   startUsageRefreshLoop(context);
 
   void warmModelPickerMetadata();
+
+  // Multi-User Support — Initialize multi-user manager and register commands
+  const multiUserEnabled = vscode.workspace.getConfiguration(CONFIG_SECTION).get<boolean>("multiUser.enabled", false);
+  let multiUserManager: MultiUserManager | undefined;
+
+  if (multiUserEnabled) {
+    multiUserManager = new MultiUserManager(context, (msg) => {
+      goUsageLogChannel.appendLine(`[${new Date().toISOString()}] ${msg}`);
+    });
+
+    // Register multi-user commands
+    const multiUserDisposables = registerMultiUserCommands(context, multiUserManager);
+    context.subscriptions.push(...multiUserDisposables);
+
+    // Try to migrate from single-user if this is the first time
+    const hasProfiles = multiUserManager.getProfiles().length > 0;
+    if (!hasProfiles) {
+      // Attempt migration from legacy single-user setup
+      void multiUserManager.migrateFromSingleUser();
+    }
+
+    goUsageLogChannel.appendLine(`[multi-user] Multi-user support enabled with ${multiUserManager.getProfiles().length} user(s).`);
+  }
 
   // Experimental inline code suggestions (issue #49). Opt-in via
   // `opencodego.inlineSuggestions`; the provider reads the config live.

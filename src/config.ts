@@ -265,6 +265,19 @@ export const MIGRATED_KEY = "opencodego.migratedTo.v1";
 export const LEGACY_SECRET_KEY = SECRET_KEY;
 export const LEGACY_FINGERPRINT = "legacy";
 
+// ─── Multi-User Support (issue #multi-user) ──────────────────────────────────
+
+/** globalState key for multi-user profiles registry. */
+export const MULTI_USER_PROFILES_KEY = "opencodego.multiUser.profiles.v1";
+/** globalState key for multi-user API keys registry. */
+export const MULTI_USER_API_KEYS_KEY = "opencodego.multiUser.apiKeys.v1";
+/** globalState key for multi-user teams registry. */
+export const MULTI_USER_TEAMS_KEY = "opencodego.multiUser.teams.v1";
+/** globalState key for multi-user settings. */
+export const MULTI_USER_SETTINGS_KEY = "opencodego.multiUser.settings.v1";
+/** SecretStorage prefix for multi-user API keys (full key = `${prefix}.${fingerprint}`). */
+export const MULTI_USER_SECRET_PREFIX = "opencodego.multiUser.apiKey";
+
 // ─── Diagnostics / caches ────────────────────────────────────────────────────
 
 /** How long the context-window hook waits after creating the probe participant. */

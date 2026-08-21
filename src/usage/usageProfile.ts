@@ -12,6 +12,22 @@ export interface UsageProfile {
   fingerprint: string;
   label: string;
   lastSeenAt: number;
+  /** User's display name (optional, for multi-user support). */
+  displayName?: string;
+  /** User's email address (optional, for multi-user support). */
+  email?: string;
+  /** Team/organization name (optional, for multi-user support). */
+  team?: string;
+  /** User role: 'admin' | 'user' (default: 'user'). */
+  role?: "admin" | "user";
+  /** API key vendor this profile is associated with (optional). */
+  vendor?: "opencodego" | "opencodezen";
+  /** When the user was created (optional, for multi-user support). */
+  createdAt?: number;
+  /** When the user last accessed the system (optional, for multi-user support). */
+  lastAccessedAt?: number;
+  /** Whether this user is currently active (optional, for multi-user support). */
+  isActive?: boolean;
 }
 
 /**
