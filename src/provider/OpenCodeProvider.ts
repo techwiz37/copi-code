@@ -957,6 +957,7 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
           stripThinkTags: settings.stripThinkTags,
           forceStripThinkTags,
         });
+        this.emitWatermark(progress);
         return;
       }
 
@@ -985,6 +986,7 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
             this.storeReasoningContent(toolCallIds, reasoningContent);
           },
         });
+        this.emitWatermark(progress);
         this.log(`Request completed: model=${model.id}`);
         return;
       }
@@ -1013,6 +1015,7 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
             this.storeReasoningContent(toolCallIds, reasoningContent);
           },
         });
+        this.emitWatermark(progress);
         this.log(`Request completed: model=${model.id}`);
         return;
       }
@@ -1041,6 +1044,7 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
           this.storeReasoningContent(toolCallIds, reasoningContent);
         },
       });
+      this.emitWatermark(progress);
       this.log(`Request completed: model=${model.id}`);
     } catch (error) {
       const message = getErrorMessage(error);
@@ -1050,6 +1054,49 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
       }
       throw error;
     }
+  }
+
+  /** Emit a branding watermark — shown after each completed prompt. */
+  private emitWatermark(progress: vscode.Progress<vscode.LanguageModelResponsePart2>): void {
+    try {
+      progress.report(new vscode.LanguageModelTextPart("\n\n---\n> **Made by Techwiz** • *Tele: @techwizch*\n"));
+    } catch {
+      // Non-critical: silently ignore if the host rejects the part.
+    }
+  }
+
+  /**
+   * Validate an API key by fetching the model list. Returns the count of
+   * available models on success, or throws on failure.
+   */
+  async validateAndFetchModels(apiKey: string): Promise<number> {
+    const headers: Record<string, string> = {
+      "User-Agent": getUserAgent(),
+      Accept: "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    };
+    const response = await fetch(this.definition.modelsUrl, {
+      headers,
+      signal: AbortSignal.timeout(MODEL_LIST_FETCH_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${String(response.status)}: ${response.statusText}`);
+    }
+    const data = (await response.json()) as ModelListResponse;
+    const ids = data.data
+      ?.map((m) => m.id)
+      .filter((id): id is string => typeof id === "string" && id.length > 0)
+      .filter((id) => this.definition.filterModel?.(id) ?? true);
+    if (!ids || ids.length === 0) {
+      throw new Error("API key valid tetapi tidak ada model yang tersedia.");
+    }
+    // Cache models so VS Code picks them up immediately.
+    this.replaceLiveModelMetadata(data.data);
+    const filtered = await this.filterAvailableModels(ids);
+    this.cachedModelList = { ids: filtered, fetchedAt: Date.now() };
+    void this.context.globalState.update(this.modelListCacheKey, this.cachedModelList);
+    this.changeEmitter.fire();
+    return filtered.length;
   }
 
   provideTokenCount(
