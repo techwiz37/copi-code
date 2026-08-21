@@ -135,6 +135,76 @@
         "title": "Multi Agent • OpenCode Go: Atur Proksi Vision"
       }
     ],
+    "commandPalette": [
+      {
+        "command": "opencodego.addProfile"
+      },
+      {
+        "command": "opencodego.changeKey"
+      },
+      {
+        "command": "opencodego.refreshModels"
+      },
+      {
+        "command": "opencodego.switchProfile"
+      },
+      {
+        "command": "opencodego.manage",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.toggleProvider",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.configureUtilityModels",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.diagnostics",
+        "when": "false"
+      },
+      {
+        "command": "opencodezen.diagnostics",
+        "when": "false"
+      },
+      {
+        "command": "opencodezen.manage",
+        "when": "false"
+      },
+      {
+        "command": "opencodezen.toggleProvider",
+        "when": "false"
+      },
+      {
+        "command": "opencodezen.refreshModels",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.modelPickerDiagnostics",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.setThinkingEffort",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.showUsageDetails",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.setUsageTargets",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.showUsageQuickPick",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.configureVisionProxy",
+        "when": "false"
+      }
+    ],
     "configuration": {
       "title": "OpenCode",
       "properties": {
