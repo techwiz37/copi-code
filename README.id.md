@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 OpenCode untuk GitHub Copilot Chat
+# 🚀 Multi Agent
 
 **Gunakan 30+ model AI** di GitHub Copilot Chat — **Bawa API Key Sendiri**
 
@@ -20,7 +20,7 @@
 
 ## Apa Ini?
 
-OpenCode untuk GitHub Copilot Chat adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model picker Copilot Chat menggunakan pendekatan **Bawa API Key Sendiri (BYOK)**. Kamu membayar langsung ke OpenCode — bukan ke GitHub — dan mendapatkan akses ke model seperti DeepSeek V4, Kimi K3, GLM-5.2, Claude Opus 5, GPT-5.6, Gemini 3.6, dan banyak lagi.
+Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model picker Copilot Chat menggunakan pendekatan **Bawa API Key Sendiri (BYOK)**. Kamu membayar langsung ke OpenCode — bukan ke GitHub — dan mendapatkan akses ke model seperti DeepSeek V4, Kimi K3, GLM-5.2, Claude Opus 5, GPT-5.6, Gemini 3.6, dan banyak lagi.
 
 **Fitur unggulan:**
 
@@ -334,7 +334,7 @@ Lihat bagian **[Manajemen Profil](#manajemen-profil-multi-akun)** di atas. Ringk
 
 <div align="center">
 
-**[⬆ Kembali ke atas](#-opencode-untuk-github-copilot-chat)** · **[🇬🇧 English](./README.md)**
+**[⬆ Kembali ke atas](#-multi-agent)** · **[🇬🇧 English](./README.md)**
 
 ---
 
