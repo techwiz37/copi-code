@@ -45,12 +45,47 @@ This guide walks you through installing, configuring, and using **OpenCode for G
 
 ## Step 1 — Install the Extension
 
+### Option A: From VS Code Marketplace
+
 1. Open **VS Code**
 2. Go to **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`)
 3. Search for **"OpenCode for Copilot Chat"**
 4. Click **Install**
 
-Or install directly from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat).
+### Option B: From GitHub Repository (Manual Install)
+
+Karena ini adalah versi repo GitHub, kamu bisa instal manual:
+
+1. **Clone repo:**
+
+   ```bash
+   git clone https://github.com/techwiz37/copi-code.git
+   cd copi-code
+   ```
+
+2. **Install dependencies & build:**
+
+   ```bash
+   npm install
+   npm run compile
+   ```
+
+3. **Package ekstensi:**
+
+   ```bash
+   npm run package
+   ```
+
+   Ini akan membuat file `.vsix` di folder project.
+
+4. **Instal di VS Code:**
+
+   - Buka VS Code
+   - Tekan `Ctrl+Shift+P` → ketik **"Extensions: Install from VSIX"**
+   - Pilih file `.vsix` yang sudah dibuat
+   - Reload VS Code jika diminta
+
+> 💡 **Tips:** Setelah instal dari `.vsix`, kamu tidak akan dapat update otomatis. Jalankan ulang `git pull && npm run package` lalu instal ulang untuk update.
 
 ---
 
@@ -161,13 +196,63 @@ Run `OpenCode: Set Thinking Effort…` from the Command Palette to configure.
 - Run `OpenCode Go: Show Usage Details` for a full breakdown
 - Click the status bar item to switch between Go profiles
 
-### Use Multiple API Keys
+### 👥 Profile Management (Multi-Akun)
 
-You can add multiple Go accounts:
+Ekstensi ini mendukung **multi-profile** — kamu bisa punya beberapa akun Go/Zen terpisah dengan usage tracking masing-masing.
 
-1. Add a second key via **Language Models → Add Models…**
-2. The extension creates separate usage profiles
-3. Switch profiles from the status bar QuickPick
+#### Add New Profile (Tambah Profil Baru)
+
+Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
+
+1. Buka **Language Models** (icon Manage di sidebar Copilot, atau `Ctrl+Shift+I` → gear icon)
+2. Klik **Add Models…**
+3. Pilih **OpenCode Go** atau **OpenCode Zen**
+4. Paste **API key baru** dari akun berbeda
+5. Pilih model yang ingin diaktifkan
+6. Klik **Done**
+
+> Profil baru bernama otomatis ("Profile 1", "Profile 2", dst) dan mulai tracking usage sendiri.
+
+#### Switch Profile (Ganti Profil)
+
+**Cara 1 — Status Bar:**
+
+- Klik item **status bar** usage (contoh: `Go: 27%·62%·75%`)
+- Akan muncul daftar semua profil
+- Klik profil yang ingin digunakan
+
+**Cara 2 — Command Palette:**
+
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
+2. Ketik **"OpenCode Go: Show Usage Quick Pick"**
+3. Pilih profil dari daftar di bagian bawah
+
+#### Rename Profile (Ganti Nama Profil)
+
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
+2. Ketik **"OpenCode Go: Rename Active Profile"**
+3. Masukkan nama baru
+
+#### Delete Profile (Hapus Profil)
+
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
+2. Ketik **"OpenCode Go: Delete Profile"**
+3. Pilih profil yang ingin dihapus
+4. Konfirmasi penghapusan
+
+> ⚠️ **Peringatan:** Menghapus profil akan menghapus semua data usage dan API key yang terkait. Tidak bisa dibatalkan.
+
+#### Cara Kerja Multi-Profile
+
+| Fitur | Penjelasan |
+|-------|-----------|
+| **Storage terpisah** | Setiap profil punya namespace `globalState` sendiri |
+| **Usage tracking** | Profil A dan B punya data usage masing-masing |
+| **Auto-switch** | Status bar otomatis ikut model yang terakhir dipakai |
+| **QuickPick** | Klik status bar untuk lihat & switch profil |
+| **SQLite** | Dengan 2+ profil, data dari `opencode.db` (shared) tidak dipakai |
+
+---
 
 ### Vision Proxy (See Images)
 
@@ -228,6 +313,25 @@ Text-only models can "see" images via a vision proxy:
 
 </details>
 
+<details>
+<summary><b>How do I manage multiple profiles?</b></summary>
+
+See the **[Profile Management](#-profile-management-multi-akun)** section above. In short:
+
+- **Add:** Add a new API key via Language Models → Add Models
+- **Switch:** Click status bar usage indicator → pick profile
+- **Rename:** `OpenCode Go: Rename Active Profile`
+- **Delete:** `OpenCode Go: Delete Profile`
+
+</details>
+
+<details>
+<summary><b>Can I install from the GitHub repo instead of the Marketplace?</b></summary>
+
+**Yes!** See **Option B** in [Step 1 — Install the Extension](#step-1--install-the-extension). Clone the repo, run `npm install && npm run compile && npm run package`, then install the `.vsix` file via `Extensions: Install from VSIX`.
+
+</details>
+
 ---
 
 ## 🔗 Links
@@ -271,12 +375,47 @@ Panduan ini akan membantu kamu menginstal, mengatur, dan menggunakan **OpenCode 
 
 ## Langkah 1 — Instal Ekstensi
 
+### Opsi A: Dari VS Code Marketplace
+
 1. Buka **VS Code**
 2. Buka **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`)
 3. Cari **"OpenCode for Copilot Chat"**
 4. Klik **Install**
 
-Atau instal langsung dari [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat).
+### Opsi B: Dari Repository GitHub (Instal Manual)
+
+Karena ini adalah versi repo GitHub, kamu bisa instal manual:
+
+1. **Clone repo:**
+
+   ```bash
+   git clone https://github.com/techwiz37/copi-code.git
+   cd copi-code
+   ```
+
+2. **Install dependencies & build:**
+
+   ```bash
+   npm install
+   npm run compile
+   ```
+
+3. **Package ekstensi:**
+
+   ```bash
+   npm run package
+   ```
+
+   Ini akan membuat file `.vsix` di folder project.
+
+4. **Instal di VS Code:**
+
+   - Buka VS Code
+   - Tekan `Ctrl+Shift+P` → ketik **"Extensions: Install from VSIX"**
+   - Pilih file `.vsix` yang sudah dibuat
+   - Reload VS Code jika diminta
+
+> 💡 **Tips:** Setelah instal dari `.vsix`, kamu tidak akan dapat update otomatis. Jalankan ulang `git pull && npm run package` lalu instal ulang untuk update.
 
 ---
 
@@ -387,13 +526,63 @@ Jalankan `OpenCode: Set Thinking Effort…` dari Command Palette untuk mengatur.
 - Jalankan `OpenCode Go: Show Usage Details` untuk rincian lengkap
 - Klik item status bar untuk beralih antar profil Go
 
-### Gunakan Banyak API Key
+### Gunakan Banyak API Key (Multi-Profil)
 
-Kamu bisa menambah beberapa akun Go:
+Ekstensi ini mendukung **multi-profile** — kamu bisa punya beberapa akun Go/Zen terpisah dengan usage tracking masing-masing.
 
-1. Tambah key kedua via **Language Models → Add Models…**
-2. Ekstensi akan membuat profil penggunaan terpisah
-3. Ganti profil dari QuickPick status bar
+#### Tambah Profil Baru
+
+Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
+
+1. Buka **Language Models** (icon Manage di sidebar Copilot, atau `Ctrl+Shift+I` → gear icon)
+2. Klik **Add Models…**
+3. Pilih **OpenCode Go** atau **OpenCode Zen**
+4. Paste **API key baru** dari akun berbeda
+5. Pilih model yang ingin diaktifkan
+6. Klik **Done**
+
+> Profil baru bernama otomatis ("Profile 1", "Profile 2", dst) dan mulai tracking usage sendiri.
+
+#### Ganti Profil (Switch Profile)
+
+**Cara 1 — Status Bar:**
+
+- Klik item **status bar** usage (contoh: `Go: 27%·62%·75%`)
+- Akan muncul daftar semua profil
+- Klik profil yang ingin digunakan
+
+**Cara 2 — Command Palette:**
+
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
+2. Ketik **"OpenCode Go: Show Usage Quick Pick"**
+3. Pilih profil dari daftar di bagian bawah
+
+#### Ganti Nama Profil
+
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
+2. Ketik **"OpenCode Go: Rename Active Profile"**
+3. Masukkan nama baru
+
+#### Hapus Profil
+
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P`
+2. Ketik **"OpenCode Go: Delete Profile"**
+3. Pilih profil yang ingin dihapus
+4. Konfirmasi penghapusan
+
+> ⚠️ **Peringatan:** Menghapus profil akan menghapus semua data usage dan API key yang terkait. Tidak bisa dibatalkan.
+
+#### Cara Kerja Multi-Profil
+
+| Fitur | Penjelasan |
+|-------|-----------|
+| **Storage terpisah** | Setiap profil punya namespace `globalState` sendiri |
+| **Usage tracking** | Profil A dan B punya data usage masing-masing |
+| **Auto-switch** | Status bar otomatis ikut model yang terakhir dipakai |
+| **QuickPick** | Klik status bar untuk lihat & switch profil |
+| **SQLite** | Dengan 2+ profil, data dari `opencode.db` (shared) tidak dipakai |
+
+---
 
 ### Vision Proxy (Lihat Gambar)
 
@@ -451,6 +640,25 @@ Model teks-only bisa "melihat" gambar via vision proxy:
 <summary><b>Apakah Agent Mode berfungsi?</b></summary>
 
 **Ya — sepenuhnya.** Tool-calling berfungsi natif dengan semua model OpenCode.
+
+</details>
+
+<details>
+<summary><b>Bagaimana cara mengelola beberapa profil?</b></summary>
+
+Lihat bagian **[Manajemen Profil](#-profile-management-multi-profil)** di atas. Ringkasnya:
+
+- **Tambah:** Tambah API key baru via Language Models → Add Models
+- **Ganti:** Klik indicator usage di status bar → pilih profil
+- **Ganti nama:** `OpenCode Go: Rename Active Profile`
+- **Hapus:** `OpenCode Go: Delete Profile`
+
+</details>
+
+<details>
+<summary><b>Bisakah instal dari repo GitHub?</b></summary>
+
+**Bisa!** Lihat **Opsi B** di [Langkah 1 — Instal Ekstensi](#langkah-1--instal-ekstensi). Clone repo, jalankan `npm install && npm run compile && npm run package`, lalu instal file `.vsix` via `Extensions: Install from VSIX`.
 
 </details>
 
