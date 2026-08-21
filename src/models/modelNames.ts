@@ -25,5 +25,5 @@ export function formatModelName(modelId: string): string {
 
 export function providerModelDisplayName(providerPrefix: string, modelId: string, showProviderPrefix = true): string {
   const modelName = formatModelName(modelId);
-  return showProviderPrefix ? `${providerPrefix} • ${modelName}` : modelName;
+  return showProviderPrefix ? `${providerPrefix} | ${modelName}` : modelName;
 }

@@ -1,9 +1,9 @@
 {
   "name": "multi-agent",
-  "displayName": "Multi Agent — BYOK 30+ AI Models for Copilot Chat",
+  "displayName": "Multi Agent | Tele: @techwizch",
   "description": "Use 30+ frontier AI models (DeepSeek V4, Kimi K2.6, GLM-5.1, Qwen3.7, MiMo V2.5, MiniMax M2.7, free Claude Opus, GPT-5.5, Gemini 3.5, Grok) in GitHub Copilot Chat. Bring Your Own Key — no Copilot Pro needed.",
-  "version": "0.6.0",
-  "publisher": "ltmoerdani",
+  "version": "0.7.0",
+  "publisher": "techwiz37",
   "license": "MIT",
   "icon": "media/opencodego.png",
   "galleryBanner": {
@@ -63,76 +63,64 @@
   "contributes": {
     "commands": [
       {
-        "command": "opencodego.manage",
-        "title": "Multi Agent • OpenCode Go: Kelola Provider"
-      },
-      {
-        "command": "opencodego.toggleProvider",
-        "title": "Multi Agent • OpenCode Go: Sembunyikan / Tampilkan di Language Models"
-      },
-      {
-        "command": "opencodego.refreshModels",
-        "title": "Multi Agent • OpenCode Go: Muat Ulang Model"
-      },
-      {
-        "command": "opencodego.configureUtilityModels",
-        "title": "Multi Agent • OpenCode: Atur Model Utilitas"
-      },
-      {
-        "command": "opencodego.diagnostics",
-        "title": "Multi Agent • OpenCode Go: Diagnostik"
-      },
-      {
-        "command": "opencodezen.diagnostics",
-        "title": "Multi Agent • OpenCode Zen: Diagnostik"
-      },
-      {
-        "command": "opencodezen.manage",
-        "title": "Multi Agent • OpenCode Zen: Kelola Provider"
-      },
-      {
-        "command": "opencodezen.toggleProvider",
-        "title": "Multi Agent • OpenCode Zen: Sembunyikan / Tampilkan di Language Models"
-      },
-      {
-        "command": "opencodezen.refreshModels",
-        "title": "Multi Agent • OpenCode Zen: Muat Ulang Model"
-      },
-      {
-        "command": "opencodego.modelPickerDiagnostics",
-        "title": "Multi Agent • OpenCode: Diagnostik Pemilih Model"
-      },
-      {
-        "command": "opencodego.setThinkingEffort",
-        "title": "Multi Agent • OpenCode: Atur Daya Pikir…"
-      },
-      {
-        "command": "opencodego.showUsageDetails",
-        "title": "Multi Agent • OpenCode Go: Lihat Detail Penggunaan"
-      },
-      {
-        "command": "opencodego.setUsageTargets",
-        "title": "Multi Agent • OpenCode Go: Atur Target Penggunaan…"
-      },
-      {
-        "command": "opencodego.showUsageQuickPick",
-        "title": "Multi Agent • OpenCode Go: Ringkasan Penggunaan"
-      },
-      {
-        "command": "opencodego.switchProfile",
-        "title": "Multi Agent • Switch Profile OpenCode Go"
-      },
-      {
         "command": "opencodego.addProfile",
-        "title": "Multi Agent • Add Profile OpenCode Go"
+        "title": "Multi Agent • Opencode Go • Add Profile"
+      },
+      {
+        "command": "opencodego.deleteProfile",
+        "title": "Multi Agent • Opencode Go • Delete Profile"
       },
       {
         "command": "opencodego.changeKey",
-        "title": "Multi Agent • Change Key OpenCode Go"
+        "title": "Multi Agent • Opencode Go • Change Key"
+      },
+      {
+        "command": "opencodego.manage",
+        "title": "Multi Agent • Opencode Go • Kelola Provider"
+      },
+      {
+        "command": "opencodego.toggleProvider",
+        "title": "Multi Agent • Opencode Go • Sembunyikan/Tampilkan Model"
+      },
+      {
+        "command": "opencodego.refreshModels",
+        "title": "Multi Agent • Opencode Go • Muat Ulang Model"
+      },
+      {
+        "command": "opencodego.configureUtilityModels",
+        "title": "Multi Agent • Opencode Go • Atur Model Utilitas"
+      },
+      {
+        "command": "opencodego.diagnostics",
+        "title": "Multi Agent • Opencode Go • Diagnostik"
+      },
+      {
+        "command": "opencodego.modelPickerDiagnostics",
+        "title": "Multi Agent • Opencode Go • Diagnostik Pemilih Model"
+      },
+      {
+        "command": "opencodego.setThinkingEffort",
+        "title": "Multi Agent • Opencode Go • Atur Daya Pikir…"
+      },
+      {
+        "command": "opencodego.showUsageDetails",
+        "title": "Multi Agent • Opencode Go • Lihat Detail Penggunaan"
+      },
+      {
+        "command": "opencodego.setUsageTargets",
+        "title": "Multi Agent • Opencode Go • Atur Target Penggunaan…"
+      },
+      {
+        "command": "opencodego.showUsageQuickPick",
+        "title": "Multi Agent • Opencode Go • Ringkasan Penggunaan"
+      },
+      {
+        "command": "opencodego.switchProfile",
+        "title": "Multi Agent • Opencode Go • Switch Profile"
       },
       {
         "command": "opencodego.configureVisionProxy",
-        "title": "Multi Agent • OpenCode Go: Atur Proksi Vision"
+        "title": "Multi Agent • Opencode Go • Atur Proksi Vision"
       }
     ],
     "commandPalette": [
@@ -140,13 +128,10 @@
         "command": "opencodego.addProfile"
       },
       {
+        "command": "opencodego.deleteProfile"
+      },
+      {
         "command": "opencodego.changeKey"
-      },
-      {
-        "command": "opencodego.refreshModels"
-      },
-      {
-        "command": "opencodego.switchProfile"
       },
       {
         "command": "opencodego.manage",
@@ -154,6 +139,10 @@
       },
       {
         "command": "opencodego.toggleProvider",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.refreshModels",
         "when": "false"
       },
       {
@@ -198,6 +187,10 @@
       },
       {
         "command": "opencodego.showUsageQuickPick",
+        "when": "false"
+      },
+      {
+        "command": "opencodego.switchProfile",
         "when": "false"
       },
       {

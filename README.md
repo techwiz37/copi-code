@@ -129,7 +129,7 @@ Multi Agent is a VS Code extension that adds **30+ AI models** to the Copilot Ch
 ## Adding the API Key to VS Code
 
 1. Press `Ctrl+Shift+P` / `Cmd+Shift+P` to open the **Command Palette**
-2. Type **"Add Profile"** and select **"Multi Agent • Add Profile OpenCode Go"**
+2. Type **"Add Profile"** and select **"Multi Agent \u2022 Opencode Go \u2022 Add Profile"**
 3. **Enter a profile name** (e.g. Personal, Work, Team A)
 4. **Paste your API key** when prompted
 5. ✅ Done! Models are **loaded automatically** — no manual selection needed
@@ -204,7 +204,7 @@ This extension supports **multi-profile** — you can have multiple Go/Zen accou
 Each new API key automatically creates a new profile:
 
 1. Press `Ctrl+Shift+P` / `Cmd+Shift+P` to open the **Command Palette**
-2. Type **"Add Profile"** and select **"Multi Agent • Add Profile OpenCode Go"**
+2. Type **"Add Profile"** and select **"Multi Agent \u2022 Opencode Go \u2022 Add Profile"**
 3. **Enter a profile name** (e.g. Personal, Work, Team A)
 4. **Paste a new API key** from a different account
 5. ✅ Done! Models are **loaded automatically**

@@ -32,7 +32,7 @@ function percentColor(pct: number): string {
 
 /** Status bar label: e.g. "USAGE: 27% • 62% • 75% | Pribadi" */
 export function formatGoUsageStatusBarText(summary: UsageSummary): string {
-  if (!summary.hasData) return "Ai by Techwiz";
+  if (!summary.hasData) return "Multi Agent by Techwiz";
   const s = summary.session.percent;
   const w = summary.weekly.percent;
   const m = summary.monthly.percent;

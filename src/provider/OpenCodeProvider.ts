@@ -957,7 +957,6 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
           stripThinkTags: settings.stripThinkTags,
           forceStripThinkTags,
         });
-        this.emitWatermark(progress);
         return;
       }
 
@@ -986,7 +985,6 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
             this.storeReasoningContent(toolCallIds, reasoningContent);
           },
         });
-        this.emitWatermark(progress);
         this.log(`Request completed: model=${model.id}`);
         return;
       }
@@ -1015,7 +1013,6 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
             this.storeReasoningContent(toolCallIds, reasoningContent);
           },
         });
-        this.emitWatermark(progress);
         this.log(`Request completed: model=${model.id}`);
         return;
       }
@@ -1044,7 +1041,6 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
           this.storeReasoningContent(toolCallIds, reasoningContent);
         },
       });
-      this.emitWatermark(progress);
       this.log(`Request completed: model=${model.id}`);
     } catch (error) {
       const message = getErrorMessage(error);
@@ -1053,15 +1049,6 @@ export class OpenCodeProvider implements vscode.LanguageModelChatProvider<OpenCo
         vscode.window.showErrorMessage(error.userMessage);
       }
       throw error;
-    }
-  }
-
-  /** Emit a branding watermark — shown after each completed prompt. */
-  private emitWatermark(progress: vscode.Progress<vscode.LanguageModelResponsePart2>): void {
-    try {
-      progress.report(new vscode.LanguageModelTextPart("\n\n---\n> **Made by Techwiz** • *Tele: @techwizch*\n"));
-    } catch {
-      // Non-critical: silently ignore if the host rejects the part.
     }
   }
 

@@ -129,7 +129,7 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 ## Menambahkan API Key ke VS Code
 
 1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P` untuk buka **Command Palette**
-2. Ketik **"Add Profile"** lalu pilih **"Multi Agent • Add Profile OpenCode Go"**
+2. Ketik **"Add Profile"** lalu pilih **"Multi Agent \u2022 Opencode Go \u2022 Add Profile"**
 3. **Masukkan nama profil** (contoh: Pribadi, Kerja, Tim A)
 4. **Tempel API key** kamu saat diminta
 5. ✅ Selesai! Model **dimuat otomatis** — tidak perlu pilih manual
@@ -204,7 +204,7 @@ Ekstensi ini mendukung **multi-profile** â€” kamu bisa punya beberapa akun 
 Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
 
 1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P` untuk buka **Command Palette**
-2. Ketik **"Add Profile"** lalu pilih **"Multi Agent • Add Profile OpenCode Go"**
+2. Ketik **"Add Profile"** lalu pilih **"Multi Agent \u2022 Opencode Go \u2022 Add Profile"**
 3. **Masukkan nama profil** (contoh: Pribadi, Kerja, Tim A)
 4. **Tempel API key baru** dari akun berbeda
 5. ✅ Selesai! Model **dimuat otomatis**

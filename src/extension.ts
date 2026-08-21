@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { registerInlineCompletions } from "./autocomplete";
+import { showUpdateNotification } from "./autoUpdate";
 import { ensureAgentsWindowSupport, revertAgentsWindowSupport, warmModelPickerMetadata } from "./commands/agentsWindow";
 import { showModelPickerDiagnostics } from "./commands/diagnostics";
 import { showThinkingEffortPicker } from "./commands/thinkingPicker";
@@ -127,6 +128,9 @@ export function activate(context: vscode.ExtensionContext) {
   setProfilesCache(readProfiles(context));
   setActiveProfileFingerprint(readActiveProfile(context));
 
+  // Fire-and-forget: check for a newer version on GitHub and notify the user.
+  void showUpdateNotification(context);
+
   // Eagerly load the tracker for the active profile so the status bar
   // has data to display immediately, even before the first request.
   if (activeProfileFingerprint !== LEGACY_FINGERPRINT) {
@@ -189,6 +193,9 @@ export function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand("opencodego.refreshUsage", () => {
       refreshGoUsageStatusBar();
+    }),
+    vscode.commands.registerCommand("opencodego.checkForUpdates", async () => {
+      await showUpdateNotification(context);
     }),
     vscode.commands.registerCommand("opencodego.setUsageTargets", async () => {
       const tracker = activeGoUsageTracker();
@@ -285,7 +292,7 @@ export function activate(context: vscode.ExtensionContext) {
       }));
       const picked = await vscode.window.showQuickPick(items, {
         placeHolder: "Pilih profil yang ingin digunakan",
-        title: "Multi Agent • Switch Profile OpenCode Go",
+        title: "Multi Agent • Opencode Go • Switch Profile",
       });
       if (!picked || !("_fp" in picked)) return;
       const fp = (picked as { _fp: string })._fp;
@@ -298,7 +305,7 @@ export function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand("opencodego.addProfile", async () => {
       const label = await vscode.window.showInputBox({
-        title: "Multi Agent • Add Profile OpenCode Go",
+        title: "Multi Agent \u2022 Opencode Go \u2022 Add Profile",
         prompt: "Beri nama untuk profil baru ini",
         placeHolder: "e.g. Pribadi, Kerja, Tim A",
         validateInput: (value) => {
@@ -313,7 +320,7 @@ export function activate(context: vscode.ExtensionContext) {
       const trimmedLabel = label.trim();
 
       const apiKey = await vscode.window.showInputBox({
-        title: `Multi Agent • Add Profile OpenCode Go — API Key`,
+        title: `Multi Agent \u2022 Opencode Go \u2022 Masukkan API Key`,
         prompt: `Masukkan API Key OpenCode Go untuk profil "${trimmedLabel}"`,
         placeHolder: "sk-...",
         password: true,
@@ -348,7 +355,7 @@ export function activate(context: vscode.ExtensionContext) {
       await setActiveProfile(fp);
 
       // Validate API key & auto-fetch models
-      const statusBar = vscode.window.setStatusBarMessage(`$(loading~spin) Multi Agent — Memvalidasi API Key & memuat model...`);
+      const statusBar = vscode.window.setStatusBarMessage(`$(loading~spin) Multi Agent by Techwiz — Memvalidasi API Key & memuat model...`);
       try {
         const modelCount = await goProvider.validateAndFetchModels(trimmedKey);
         vscode.window.showInformationMessage(
@@ -364,16 +371,91 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand("opencodego.changeKey", async () => {
       const profiles = readActiveProfiles(extensionContext());
       if (profiles.length === 0) {
+        vscode.window.showInformationMessage("Belum ada profil. Tambahkan profil terlebih dahulu.");
+        return;
+      }
+      const picked = await vscode.window.showQuickPick(
+        profiles.map((p) => ({
+          label: p.label,
+          description: p.fingerprint === activeProfileFingerprint ? "(aktif)" : `fingerprint: ${p.fingerprint}`,
+          _fp: p.fingerprint,
+        })),
+        { placeHolder: "Pilih profil yang ingin diubah API Key-nya", title: "Multi Agent \u2022 Opencode Go \u2022 Change Key" },
+      );
+      if (!picked || !("_fp" in picked)) return;
+      const fp = (picked as { _fp: string })._fp;
+      const profile = findProfile(profiles, fp);
+      if (!profile) return;
+
+      const newKey = await vscode.window.showInputBox({
+        title: `Multi Agent \u2022 Opencode Go \u2022 Change Key — ${profile.label}`,
+        prompt: `Masukkan API Key baru untuk profil "${profile.label}"`,
+        placeHolder: "sk-...",
+        password: true,
+        validateInput: (value) => {
+          if (!value || !value.trim()) return "API Key tidak boleh kosong.";
+          if (value.trim().length < 10) return "API Key terlalu pendek.";
+          return undefined;
+        },
+      });
+      if (!newKey || !newKey.trim()) return;
+      const trimmedKey = newKey.trim();
+
+      const ctx = extensionContext();
+      await ctx.secrets.store(secretKeyFor(GO_VENDOR), trimmedKey);
+
+      // If fingerprint changed, migrate profile entry
+      const newFp = keyFingerprint(trimmedKey);
+      if (newFp !== fp) {
+        const all = readProfiles(ctx);
+        const updated = all.map((p) => (p.fingerprint === fp ? { ...p, fingerprint: newFp, lastSeenAt: Date.now() } : p));
+        await writeProfiles(ctx, updated);
+        setProfilesCache(updated);
+
+        goUsageTrackers.delete(fp);
+        ctx.globalState.update(`opencodego.usageLog.v1.${fp}`, []);
+        ctx.globalState.update(`opencodego.usageBaseline.v1.${fp}`, {});
+        ctx.globalState.update(`opencodego.sessionCosts.v1.${fp}`, []);
+        ctx.globalState.update(`${GO_SERVER_USAGE_KEY}.${fp}`, undefined);
+        ctx.globalState.update(`${GO_EVER_TRACKED_KEY}.${fp}`, undefined);
+
+        if (activeProfileFingerprint === fp) {
+          await setActiveProfile(newFp);
+        }
+      }
+
+      // Validate & fetch models
+      const statusBar = vscode.window.setStatusBarMessage(
+        `$(loading~spin) Multi Agent \u2022 Opencode Go \u2022 Change Key — Memvalidasi...`,
+      );
+      try {
+        const modelCount = await goProvider.validateAndFetchModels(trimmedKey);
+        vscode.window.showInformationMessage(
+          `\u2705 API Key profil "${profile.label}" berhasil diubah! ${String(modelCount)} model terdeteksi.`,
+        );
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        vscode.window.showErrorMessage(`\u274c API Key baru tidak valid. ${msg}`);
+      } finally {
+        statusBar.dispose();
+      }
+
+      refreshGoUsageStatusBar();
+      updateWebviewContent();
+    }),
+    vscode.commands.registerCommand("opencodego.deleteProfile", async () => {
+      const profiles = readActiveProfiles(extensionContext());
+      if (profiles.length === 0) {
         vscode.window.showInformationMessage("Belum ada profil untuk dihapus.");
         return;
       }
       const picked = await vscode.window.showQuickPick(
         profiles.map((p) => ({
           label: p.label,
-          description: `fingerprint: ${p.fingerprint}`,
+          description: p.fingerprint === activeProfileFingerprint ? "(aktif)" : `fingerprint: ${p.fingerprint}`,
           _fp: p.fingerprint,
         })),
-        { placeHolder: "Pilih profil yang ingin dihapus", title: "Multi Agent • Change Key OpenCode Go" },
+        { placeHolder: "Pilih profil yang ingin dihapus", title: "Multi Agent \u2022 Opencode Go \u2022 Delete Profile" },
       );
       if (!picked || !("_fp" in picked)) return;
       const fp = (picked as { _fp: string })._fp;
@@ -394,7 +476,6 @@ export function activate(context: vscode.ExtensionContext) {
       ctx.globalState.update(`${GO_SERVER_USAGE_KEY}.${fp}`, undefined);
       ctx.globalState.update(`${GO_EVER_TRACKED_KEY}.${fp}`, undefined);
 
-      // Delete the API key from secrets
       await ctx.secrets.delete(secretKeyFor(GO_VENDOR));
 
       const remaining = readProfiles(ctx).filter((p) => p.fingerprint !== fp);
