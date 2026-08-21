@@ -2,642 +2,477 @@
 
 # 🚀 OpenCode for GitHub Copilot Chat
 
-**Use 30+ frontier AI models** (DeepSeek V4, Kimi K3, GLM-5.2, GPT-5.6, Claude Opus 5, Gemini 3.6, Grok 4.5…) in GitHub Copilot Chat — **BYOK**
+**Use 30+ AI models** in GitHub Copilot Chat — **Bring Your Own Key**
 
-**Bring Your Own Key (BYOK)** · OpenCode Zen (free + paid models) or Go ($10/mo subscription) · Works with native Copilot Agent Mode
+<a href="#-quick-start-tutorial">
+<img src="https://img.shields.io/badge/English-EN-blue?style=for-the-badge" alt="English" />
+</a>
+<a href="#-panduan-mulai-cepat">
+<img src="https://img.shields.io/badge/Bahasa-ID-green?style=for-the-badge" alt="Bahasa Indonesia" />
+</a>
 
-[![CI](https://github.com/ltmoerdani/opencode-copilot-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/ltmoerdani/opencode-copilot-chat/actions/workflows/ci.yml)
-[![VS Code Marketplace](https://img.shields.io/badge/Install-VS%20Code%20Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat)
-[![Version](https://img.shields.io/github/v/release/ltmoerdani/opencode-copilot-chat?label=Version&color=6c47ff)](https://github.com/ltmoerdani/opencode-copilot-chat/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+---
+
+[![Version](https://img.shields.io/badge/version-0.6.0-6c47ff)](https://github.com/techwiz37/copi-code/releases)
 [![VS Code](https://img.shields.io/badge/VS%20Code-1.125%2B-007ACC?logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen)](./CONTRIBUTING.md)
-[![Stars](https://img.shields.io/github/stars/ltmoerdani/opencode-copilot-chat?style=social)](https://github.com/ltmoerdani/opencode-copilot-chat)
-
-[**✨ Why you'll love it**](#-why-youll-love-it) · [**⚡ Quick Start (60 sec)**](#-quick-start-60-sec) · [**🧠 Models**](#-models) · [**📊 Compare**](#-github-copilot-vs-this-extension) · [**🔧 Settings**](#-settings) · [**❓ FAQ**](#-faq) · [**💬 Community**](#-community)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 </div>
 
 ---
 
-> **💡 The elevator pitch**
->
-> **Copilot Chat is great — but its premium models cost $39/mo (Pro+), and the free tier is rate-limited.**
-> This extension plugs **OpenCode's model gateway** into Copilot Chat's model picker. **OpenCode Zen** gives you rotating free models (Big Pickle is currently free; DeepSeek V4 Flash, MiMo-V2.5, and others rotate) plus paid models like Claude Opus, GPT-5.5, and Gemini at pay-as-you-go rates. **OpenCode Go** ($10/mo, $5 first month promo) gives you a curated set of open models (DeepSeek V4 Pro, Kimi K3, GLM-5.2, Qwen3.8 Max, MiMo V2.5 Pro) with generous usage limits. You keep the native Copilot UI, tool-calling, and Agent Mode — you just get **way more models**, often **cheaper than Copilot Pro+**.
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- ENGLISH SECTION (DEFAULT)                                              -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<a id="-quick-start-tutorial"></a>
+
+# 🇬🇧 Quick Start Tutorial
+
+This guide walks you through installing, configuring, and using **OpenCode for GitHub Copilot Chat** step by step.
 
 ---
 
-## 🔥 Why you'll love it
+## 📋 Prerequisites
 
-|                                  | What you get                                                                                                                                                                                                                                          |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 💸 **Cheaper than Copilot Pro+** | VS Code + OpenCode **Zen free** models = **$0** for rotating free models (Big Pickle, DeepSeek V4 Flash, MiMo-V2.5, and others). Paid Zen models (Claude Opus, GPT-5.6) available at pay-as-you-go rates. Go subscription **$10/mo** ($5 first month) |
-| 🌍 **30+ frontier models**       | DeepSeek V4, Kimi K3, GLM-5.2, Qwen3.8 Max, MiMo V2.5, MiniMax M3, Grok 4.5, Big Pickle — **all in one picker**                                                                                                                                       |
-| 🤖 **Full Agent Mode**           | Tool-calling (read files, edit, run terminal) works natively — not just chat. Models also appear in the **Agents window** (Copilot CLI session)                                                                                                       |
-| 🧠 **Thinking controls**         | Per-model reasoning effort (DeepSeek `max`, Qwen `thinking_budget`, MiniMax `on/off`, Mimo `low/med/high`)                                                                                                                                            |
-| 🖼️ **Vision proxy**              | Text-only models can "see" images via a configured vision model — per-image descriptions are cached & reused across turns to save quota. Run **OpenCode Go: Configure Vision Proxy** to set it up.                                                    |
-| 📊 **Live usage tracking**       | Status bar shows Go subscription burn-rate across 5h / weekly / monthly tiers                                                                                                                                                                         |
-| 🔌 **Dual providers**            | OpenCode **Go** ($10/mo subscription) + OpenCode **Zen** (free + paid models) — run both at once, switch instantly                                                                                                                                    |
-| 🪫 **Provider on/off**           | Remove or re-add **OpenCode Go** / **OpenCode Zen** from Language Models & every picker anytime — your API keys and BYOK groups are kept, so re-enabling restores everything                                                                          |
-| 🎯 **Smart routing**             | Each model family auto-routes to its native transport (`/responses`, `/messages`, `streamGenerateContent`, `/chat/completions`)                                                                                                                       |
-| 🖼️ **Vision + PDF + Audio**      | Multimodal models pass through image, PDF, audio, and video inputs. Oversized images auto-resize to 2000×2000 / 5MB to match the gateway contract.                                                                                                    |
-| 📐 **Context-size picker**       | Kimi K3 and other tiered-context models expose `256K` vs full-window selection in the per-model configuration, with the cheaper tier selected by default.                                                                                             |
-| 🔒 **Your key, your control**    | API key entered once in Language Models → **Add Models…** — stored by VS Code, never leaves your machine                                                                                                                                              |
+| Requirement | Minimum | Notes |
+|-------------|---------|-------|
+| **VS Code** | 1.125+ | Download at [code.visualstudio.com](https://code.visualstudio.com/) |
+| **Internet** | Required | For API key generation and model fetching |
+| **GitHub Account** | Not required | BYOK works without GitHub sign-in |
 
 ---
 
-## ⚡ Quick Start (60 sec)
+## Step 1 — Install the Extension
 
-```text
-1.  Install or update VS Code 1.125+ ────────────────────────────── ✓
-2.  Install this extension ──────────────────────────────────────── ✓
-3.  Get an OpenCode Zen API key → opencode.ai/auth ─────────────── ✓
-4.  Open Copilot Chat → click model → "Add Models" → OpenCode Zen ── ✓
-5.  Paste API key → pick a free model → CHAT 🎉
-```
+1. Open **VS Code**
+2. Go to **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`)
+3. Search for **"OpenCode for Copilot Chat"**
+4. Click **Install**
 
-<details>
-<summary><b>📖 Detailed step-by-step with screenshots</b></summary>
-
-1. **Install or update [VS Code](https://code.visualstudio.com/)** to version 1.125 or newer. OpenCode BYOK chat works without a GitHub sign-in or Copilot plan.
-2. **Install this extension** from the VS Code Marketplace (or press `F5` in this repo for dev mode).
-3. **Get an API key:**
-   - **Free models:** Sign up at [opencode.ai](https://opencode.ai) → grab an **OpenCode Zen** key. Several models are truly free (Big Pickle, DeepSeek V4 Flash Free, MiMo-V2.5 Free, and others rotate).
-   - **Paid Zen models (optional):** Add a payment method to your Zen account to unlock Claude Opus, GPT-5.5, Gemini, and other paid models at pay-as-you-go rates. Adding $20+ balance also improves rate limits on free models.
-   - **OpenCode Go (optional):** Subscribe to **OpenCode Go** ($10/mo, $5 first month promo) for curated open models like DeepSeek V4 Pro, Kimi K3, GLM-5.2, Qwen3.8 Max, MiMo V2.5 Pro.
-4. **Open Copilot Chat** (Cmd/Ctrl+Shift+I, or click the Copilot icon).
-5. **Click the model picker** (current model name) → **Add Models…**
-6. **Select** **OpenCode Go** or **OpenCode Zen**.
-7. **Press Enter** to accept the default group name.
-8. **Paste your API key** when prompted (stored by VS Code in your language-models configuration).
-9. **Pick the models** you want enabled.
-10. **Select any OpenCode model** from the picker and start chatting. 🚀
-
-> **💡 Tips:**
->
-> - Go and Zen are **separate provider groups** — both can be active simultaneously. Switch anytime from the picker.
-> - If a model shows in **Language Models** view but not the chat picker, hover its row and click the **eye icon (👁)** to enable it.
-> - Set `opencodego.freeOnly: false` to reveal **paid Zen models** in the picker.
-
-</details>
+Or install directly from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat).
 
 ---
 
-## 🎬 Demo
+## Step 2 — Get an API Key
 
-<p align="center">
-  <img src="docs/screenshots/model-picker.gif" alt="Copilot Chat model picker showing OpenCode models" width="480" />
-</p>
+### Option A: Free Models (OpenCode Zen) — $0
 
-_Selecting an OpenCode model from the Copilot Chat model picker._
+1. Go to **[opencode.ai](https://opencode.ai)**
+2. Sign up / Log in
+3. Navigate to **API Keys** section
+4. Click **Create Key** and copy it
 
----
+**Free models available:**
 
-## 🧠 Models
+| Model | Type |
+|-------|------|
+| `big-pickle` | Stealth model |
+| `deepseek-v4-flash-free` | DeepSeek |
+| `mimo-v2.5-free` | Xiaomi |
+| `hy3-free` | — |
+| `laguna-s-2.1-free` | — |
+| `nemotron-3-ultra-free` | NVIDIA |
 
-The extension fetches **live model lists** on every startup from:
+> 💡 **Tip:** Adding $20+ to your Zen balance improves rate limits on free models.
 
-| Provider         | Endpoint                               | Cost                                                                          |
-| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------- |
-| **OpenCode Go**  | `https://opencode.ai/zen/go/v1/models` | $10/mo ($5 first month promo) — usage limits: 5h/$12, weekly/$30, monthly/$60 |
-| **OpenCode Zen** | `https://opencode.ai/zen/v1/models`    | rotating free models + pay-as-you-go for premium models                       |
+### Option B: Paid Models (OpenCode Zen) — Pay-as-you-go
 
-### ⭐ OpenCode Go (subscription — $10/mo, $5 first month promo)
+1. Add a payment method at [opencode.ai](https://opencode.ai)
+2. Top up your balance
+3. Use the same API key as above
 
-Curated open coding models, refreshed live from the endpoint. Deprecated/legacy models (e.g. `glm-5`, `kimi-k2.5`, `minimax-m2.5`, `mimo-v2-pro`, `mimo-v2-omni`, `qwen3.5-plus`) are filtered before registration.
+**Unlocks:** Claude Opus 5, GPT-5.6, Gemini 3.6, and 20+ more models.
 
-| Model                                   |       Context | Max Output | Highlights               |
-| --------------------------------------- | ------------: | ---------: | ------------------------ |
-| `deepseek-v4-pro` / `deepseek-v4-flash` | **1,000,000** |    384,000 | 🧠 Reasoning `off`→`max` |
-| `gpt-5.6-luna`                          | **1,050,000** |    128,000 | 🛣️ `/responses` API      |
-| `grok-4.5`                              |       500,000 |    500,000 | 🧠 + 🖼️ Vision           |
-| `glm-5.2`                               | **1,000,000** |    131,072 | 🧠 `off`/`high`/`max`    |
-| `glm-5.1`                               |       202,752 |     32,768 | 🧠 `off`/`high`/`max`    |
-| `kimi-k3`                               | **1,048,576** |    131,072 | 🧠 + 🖼️ Vision           |
-| `kimi-k2.7-code`                        |       262,144 |    262,144 | 🧠 Always-on thinking    |
-| `kimi-k2.6`                             |       262,144 |     65,536 | 🧠 + 🖼️ Vision           |
-| `mimo-v2.5-pro` / `mimo-v2.5`           | **1,048,576** |    128,000 | 🧠 Effort `low`→`high`   |
-| `minimax-m3`                            | **1,000,000** |    131,072 | 🧠 + 🖼️ Vision           |
-| `minimax-m2.7`                          |       204,800 |    131,072 | 🧠 `on`/`off`            |
-| `qwen3.8-max`                           | **1,000,000** |    131,072 | 🧠 `thinking_budget`     |
-| `qwen3.7-max`                           | **1,000,000** |     65,536 | 🧠 `thinking_budget`     |
-| `qwen3.7-plus` / `qwen3.6-plus`         | **1,000,000** |     65,536 | 🧠 + 🖼️ Vision           |
-| `hy3` / `hy3-preview`                   |       256,000 |     64,000 | 🧠 Preview               |
+### Option C: Subscription (OpenCode Go) — $10/month
 
-> **Usage:** most Go models include ~$60/mo of usage; `grok-4.5`, `gpt-5.6-luna`, `kimi-k3`, `qwen3.8-max`, `deepseek-v4-pro` and `mimo-v2.5-pro` include ~$15/mo. If you hit a limit, keep using the free Zen models (or enable the "Use balance" option in the Zen console).
+1. Subscribe at **[opencode.ai/go](https://opencode.ai)**
+2. Copy your **Go API key**
 
-### 🆓 OpenCode Zen — Free models (no payment needed)
-
-OpenCode Zen offers **rotating free models** — no balance required. Currently free: **Big Pickle** (stealth model), DeepSeek V4 Flash Free, MiMo-V2.5 Free, Hy3 Free, Laguna S 2.1 Free, Ling-3.0-tiny Free, Nemotron 3 Ultra Free, and Nemotron 3.5 Lightning Free. Without a balance, rate limits are low. Adding $20+ to your Zen balance significantly improves rate limits on free models.
-
-> **Note:** Per the OpenCode docs, free models are all offered **for a limited time** and rotate periodically. The table shows current offerings — availability may change.
-
-| Model                         |   Context | Max Output | Vendor     |
-| ----------------------------- | --------: | ---------: | ---------- |
-| `big-pickle`                  |   200,000 |     32,000 | 🥒 Stealth |
-| `deepseek-v4-flash-free`      |   200,000 |    128,000 | DeepSeek   |
-| `mimo-v2.5-free`              |   200,000 |     32,000 | Xiaomi     |
-| `hy3-free`                    |   190,000 |     64,000 | —          |
-| `laguna-s-2.1-free`           |   256,000 |     32,000 | —          |
-| `ling-3.0-tiny-free`          |   262,144 |     32,768 | —          |
-| `nemotron-3-ultra-free`       | 1,000,000 |    128,000 | NVIDIA     |
-| `nemotron-3.5-lightning-free` |   262,144 |    262,144 | NVIDIA     |
-
-### 💰 OpenCode Zen — Paid models (requires balance)
-
-Add a payment method to your Zen account to unlock these models at pay-as-you-go rates. OpenCode passes provider price drops through at cost. Prices per 1M tokens.
-
-| Model                                                                                                   |           Context | Max Output | Input / Output per 1M tokens |
-| ------------------------------------------------------------------------------------------------------- | ----------------: | ---------: | ---------------------------- |
-| `claude-fable-5`                                                                                        |     **1,000,000** |    128,000 | $10 / $50                    |
-| `claude-opus-5` / `claude-opus-4-8` / `claude-opus-4-7` / `claude-opus-4-6`                             |     **1,000,000** |    128,000 | $5 / $25                     |
-| `claude-sonnet-5`                                                                                       |     **1,000,000** |    128,000 | $2 / $10                     |
-| `claude-sonnet-4-6` / `claude-sonnet-4-5`                                                               |     **1,000,000** |     64,000 | $3 / $15                     |
-| `claude-haiku-4-5`                                                                                      |           200,000 |     64,000 | $1 / $5                      |
-| `gpt-5.6-sol` / `gpt-5.6-terra` / `gpt-5.6-luna`                                                        |     **1,050,000** |    128,000 | $0.20–$5 / $1.20–$30         |
-| `gpt-5.5` / `gpt-5.4`                                                                                   |     **1,050,000** |    128,000 | $2.50–$5 / $15–$30           |
-| `gpt-5.5-pro` / `gpt-5.4-pro`                                                                           |     **1,050,000** |    128,000 | $30 / $180                   |
-| `gpt-5.4-mini` / `gpt-5.4-nano` / `gpt-5.3-codex` / `gpt-5.2` / `gpt-5.1` / `gpt-5` / `gpt-5-nano`      |           400,000 |    128,000 | $0.05–$1.75 / $0.40–$14      |
-| `gemini-3.6-flash` / `gemini-3.5-flash` / `gemini-3.5-flash-lite` / `gemini-3.1-pro` / `gemini-3-flash` |     **1,048,576** |     65,536 | $0.30–$2 / $2.50–$12         |
-| `grok-4.5`                                                                                              |           500,000 |    500,000 | $2 / $6                      |
-| `grok-build-0.1`                                                                                        |           256,000 |    256,000 | $1 / $2                      |
-| `deepseek-v4-pro` / `deepseek-v4-flash`                                                                 |     **1,000,000** |    384,000 | $0.14–$1.74 / $0.28–$3.48    |
-| `qwen3.7-max` / `qwen3.7-plus` / `qwen3.6-plus` / `qwen3.5-plus`                                        | 262,144–1,000,000 |     65,536 | $0.20–$2.50 / $1.20–$7.50    |
-| `kimi-k3`                                                                                               |     **1,048,576** |    131,072 | $3 / $15                     |
-| `kimi-k2.7-code`                                                                                        |           262,144 |    262,144 | $0.95 / $4                   |
-| `kimi-k2.6`                                                                                             |           262,144 |     65,536 | $0.95 / $4                   |
-| `glm-5.2`                                                                                               |     **1,000,000** |    131,072 | $1.40 / $4.40                |
-| `glm-5.1`                                                                                               |           204,800 |    131,072 | $1.40 / $4.40                |
-| `minimax-m3`                                                                                            |           512,000 |    128,000 | $0.30 / $1.20                |
-| `minimax-m2.7`                                                                                          |           204,800 |    131,072 | $0.30 / $1.20                |
-
-> Set `opencodego.freeOnly: false` to show paid Zen models in the picker (default shows only free models).
-
-<details>
-<summary><b>🔬 How model metadata is resolved (3-tier fallback)</b></summary>
-
-Limits and capabilities resolve in this priority order:
-
-1. **Live metadata** from OpenCode `/models` endpoint
-2. **6-hour models.dev snapshot** cached in VS Code `globalState`
-3. **Bundled fallback catalog** shipped with the extension (works offline)
-
-Deprecated/unavailable models are filtered before registration. Per-provider limits tracked separately (Go vs Zen) so shared models (e.g. `glm-5.1`, `qwen3.6-plus`) use correct values for each.
-
-</details>
-
-<details>
-<summary><b>🛣️ Endpoint routing per model family</b></summary>
-
-| Family                                                | Endpoint                         | Why                  |
-| ----------------------------------------------------- | -------------------------------- | -------------------- |
-| Zen GPT (`gpt-*`)                                     | `/responses`                     | OpenAI native        |
-| Zen Gemini (`gemini-*`)                               | `:streamGenerateContent?alt=sse` | Google native        |
-| Zen Claude (`claude-*`) + Go MiniMax (`minimax-m2.*`) | `/messages`                      | Anthropic-compatible |
-| Everything else (Qwen, DeepSeek, GLM, Kimi, MiMo…)    | `/chat/completions`              | OpenAI-compatible    |
-
-All Qwen models use `/chat/completions` because they use OpenAI-native tool-calling format. Routing to Anthropic `/messages` broke tool calls.
-
-</details>
+**Includes:** DeepSeek V4 Pro, Kimi K3, GLM-5.2, Qwen3.8 Max, MiMo V2.5 Pro with generous usage limits.
 
 ---
 
-## 📊 GitHub Copilot vs This Extension
+## Step 3 — Add the API Key to VS Code
 
-GitHub Copilot has four tiers now — **Free**, **Pro ($10/mo)**, **Pro+ ($39/mo)**, and **Max ($100/mo)**. Here's how BYOK via OpenCode compares:
-
-|                                  | **Copilot Free**                          | **Copilot Pro $10/mo**                 | **Copilot Pro+ $39/mo**    | **OpenCode for Copilot Chat**                                                                         |
-| -------------------------------- | ----------------------------------------- | -------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 💰 **Cost**                      | $0                                        | $10/mo                                 | $39/mo                     | **$0** with free Zen models · Go is **$10/mo** subscription                                           |
-| 🤖 **Models**                    | GPT-5 mini, Haiku 4.5 (2,000 completions) | Pro catalog + Claude Code/Codex agents | Premium (Opus)             | **30+ models**: DeepSeek V4, Kimi K3, GLM-5.2, Qwen3.8, MiMo V2.5, MiniMax M3, + rotating free models |
-| 🧠 **Reasoning controls**        | —                                         | Per-model (GitHub decides)             | Per-model (GitHub decides) | **Per-family thinking effort** you control (DeepSeek `max`, Qwen `thinking_budget`, etc.)             |
-| 🖼️ **Multimodal**                | Limited                                   | Yes (limited)                          | Yes (limited)              | **Vision + PDF + Audio + Video** (per-model)                                                          |
-| 🔧 **Agent Mode / tool-calling** | —                                         | ✅                                     | ✅                         | ✅ **Full** (read, edit, terminal)                                                                    |
-| 📊 **Usage transparency**        | Opaque                                    | Opaque                                 | Audit logs                 | **Status bar burn-rate** + diagnostics report                                                         |
-| 🔌 **Provider**                  | GitHub only                               | GitHub only                            | GitHub only                | **Bring any OpenCode key** — Go ($10/mo subscription) or Zen (free + paid), run both at once          |
-| 🎁 **Free frontier models?**     | ❌                                        | ❌                                     | ❌ (paid tier only)        | ✅ **Rotating free models** via Zen (Big Pickle + 7 currently)                                        |
-| 🚫 **Rate limit**                | 2,000 completions/mo                      | Unlimited (rate-limited)               | 4× Pro credits             | Per OpenCode tier (Zen free has low limits without balance; Go has generous limits)                   |
-
-> **Model bridge, not completions replacement** — OpenCode BYOK models work in VS Code Chat without a Copilot plan or GitHub sign-in. Standard inline suggestions, next-edit suggestions, semantic search, and embedding-backed features still require GitHub/Copilot support. OpenCode requests bypass Copilot billing entirely — you pay OpenCode directly (or nothing, on Zen free).
-
-### 💡 When to use which?
-
-- **VS Code + OpenCode Zen** → **$0 total** for BYOK chat. Best for students, hobbyists, and trying frontier models.
-- **Copilot Pro + OpenCode Go** → $10/mo for Copilot's polish + $10/mo for DeepSeek Pro, Kimi K2.6, Qwen3.7 Max.
-- **This extension alone** → Chat, agent tools, and configured utility tasks work without Copilot. Add Copilot only when you also need inline suggestions, semantic search, or embedding-backed features.
+1. Open **Copilot Chat** (`Ctrl+Shift+I` / `Cmd+Shift+I`)
+2. Click the **model picker** (current model name at the top)
+3. Click **"Add Models…"**
+4. Select **OpenCode Go** or **OpenCode Zen**
+5. Press **Enter** to accept the default group name
+6. **Paste your API key** when prompted
+7. **Select the models** you want enabled
+8. Click **Done**
 
 ---
 
-## ✨ Features Deep Dive
+## Step 4 — Start Chatting!
 
-### 🧠 Thinking & Reasoning Controls
-
-Per-model reasoning configuration, dynamically enhanced with `reasoning_options` from `models.dev`:
-
-| Family                         | Options                                                | Setting                                    |
-| ------------------------------ | ------------------------------------------------------ | ------------------------------------------ |
-| **DeepSeek**                   | `off` / `low` / `medium` / `high` / `max`              | `opencodego.thinking.deepseek`             |
-| **GLM**                        | `off` / `high` / `max`                                 | `opencodego.thinking.glm`                  |
-| **Kimi**                       | `on` / `off`                                           | `opencodego.thinking.kimi`                 |
-| **MiniMax**                    | `off` / `on`                                           | `opencodego.thinking.minimax`              |
-| **Mimo (Xiaomi)**              | `off` / `low` / `medium` / `high`                      | `opencodego.thinking.mimo`                 |
-| **Qwen**                       | `auto` / `on` / `off` + `thinking_budget` (4096–81920) | `opencodego.thinking.qwen` + `.qwenBudget` |
-| **Any future reasoning model** | `off` / `on` (auto-detected from `models.dev`)         | —                                          |
-
-> **`opencodego.debugReasoning`** — writes provider `reasoning_content` to **Output → OpenCode** for debugging.
-
-### Context Safety
-
-- Request budgets include both conversation messages and tool/MCP schemas, with proportional headroom for differences between provider tokenizers.
-- When an upstream provider returns exact context-overflow counts, the extension reduces the output budget and retries once automatically.
-
-### 📊 Usage Tracking
-
-- **Go Usage Tracker** — real-time burn-rate of OpenCode Go subscription:
-  - Tracks **5-hour rolling** ($12), **weekly** ($30), **monthly** ($60) tiers.
-  - **Server-synced meters** — on startup and after each request the tracker
-    pulls the official `/zen/go/v1/usage` endpoint with your Go key, so the
-    Session/Weekly/Monthly percentages and "resets in" timers are
-    account-wide and server-accurate (includes CLI, other devices, anything
-    before the extension was installed). Falls back to local estimates when
-    the endpoint is unreachable or the key/subscription is invalid.
-  - Today / Yesterday and per-session spend stay **device-local** (the API
-    does not return them).
-  - Status bar: `Go: 27%·62%·75%` — ⚠ warning when any tier exceeds 80%.
-  - Persisted in VS Code `globalState` — survives restarts.
-- **Response usage bar** — latest prompt/output/total/cache summary after each response.
-- **Normalized usage DataPart** — emits `usage` MIME so Copilot Chat's context widget shows accurate token counts.
-
-#### Multiple Go accounts
-
-You can use more than one OpenCode Go account in the same VS Code window.
-When a **second** Go API key is added via the Manage Language Models panel,
-the extension creates a new usage profile ("Profile 1", "Profile 2", etc.)
-on the first request made with each key.
-
-- **Auto-switch** — the status bar and SVG hover card follow the model you
-  last used. If you chat with a model from a different account, the panel
-  switches automatically.
-- **QuickPick** — click the status bar to see which profile is active and
-  switch to another profile.
-- **Commands** — `OpenCode Go: Rename Active Profile` and `OpenCode Go:
-Delete Profile` help you manage your profiles. The label you give
-  a profile appears in the status bar and SVG title.
-- **Storage isolation** — each profile has its own `globalState` storage
-  namespace (`opencodego.usageLog.v1.<fingerprint>`) so data never mixes.
-- **SQLite** — when 2+ profiles exist, the extension does not consult the
-  shared `opencode.db` (which is per-machine and cannot be attributed to a
-  specific API key). Accuracy falls back to in-memory entries for
-  multi-account setups.
-
-> **Upgrading from a single-account install?** Your existing usage data
-> is migrated into Profile 1 the first time a second profile is created.
-> Your original stats are preserved — nothing is lost.
-
-### 🪟 Agents Window (Copilot CLI) Support
-
-OpenCode models appear in the VS Code **Agents window** model picker when starting a Copilot CLI / Background agent session — not just the regular Chat view:
-
-| Provider                                 | Appears under | Notes                                                                                                                                             |
-| ---------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opencodego` / `opencodezen`             | **Local**     | Normal models, no `targetChatSessionType`. On VS Code 1.129+ they reach agent-host sessions through VS Code's BYOK model bridge.                  |
-| `opencodego-agent` / `opencodezen-agent` | **Copilot**   | Agent variants with `targetChatSessionType: "copilotcli"`. Picked up by `CopilotChatSessionsProvider` for legacy agent sessions (VS Code ≤1.128). |
-
-**How it works:**
-
-VS Code ≥1.129 runs the Agents window in a separate agent host process and keeps two knobs **off by default** that this extension depends on:
-
-1. `chat.agentHost.byokModels.enabled` (experimental) — the BYOK language-model bridge that mirrors extension-provided BYOK models into agent-host sessions.
-2. `extensions.supportAgentsWindow` — without it, code extensions are **disabled in the Agents window process**, so OpenCode Go/Zen don't appear in the Agents window picker nor in its **+ Add Models** list.
-
-The extension auto-enables both when `agentsWindow` is on:
-
-| Setting                                   | Default | What it controls                                                                                  |
-| ----------------------------------------- | ------- | ------------------------------------------------------------------------------------------------- |
-| `opencodego.agentsWindow`                 | `true`  | Master switch for Agents window support                                                           |
-| `opencodego.autoEnableAgentsWindow`       | `true`  | Auto-manage the two VS Code core settings above (and revert them when `agentsWindow` is disabled) |
-| `opencodego.showAgentModelsInManagePanel` | `false` | Shows agent vendors in the Manage Language Models panel                                           |
-
-**Setup:**
-
-1. Agent models are enabled by default (`agentsWindow: true`). The extension auto-enables the required VS Code settings on first activation and offers a **Reload Now** button — a window reload is required for them to take effect.
-2. Reload the window (`Developer: Reload Window`) if you haven't been prompted.
-3. Open the **Agents window** → start a new session → select **Copilot CLI** as the agent type.
-4. Open the model picker — OpenCode models appear under their provider; the **+ Add Models** list in the Agents window's Language Models view now includes **OpenCode Go** and **OpenCode Zen**.
-
-To manage agent API keys separately or see agent vendors in the Manage panel, enable:
-
-```json
-"opencodego.showAgentModelsInManagePanel": true
-```
-
-#### ❌ Removing a provider from Language Models
-
-Like deleting a provider in GitHub Copilot's Manage Language Models, you can
-remove **OpenCode Go** or **OpenCode Zen** from the Language Models list and
-every model picker:
-
-- **Command Palette** — `OpenCode Go: Remove/Re-add Provider in Language
-Models` (same for Zen), or use **Manage Provider → Remove from Language
-  Models**.
-- **Settings** — set `opencodego.enabled` / `opencodezen.enabled` to `false`.
-
-The provider's vendor row and models disappear from the Manage Language
-Models view, the `+ Add Models` list, the Chat picker, and the Agents window.
-Your API key and BYOK group settings are kept, so re-enabling (or the
-`Re-add to Language Models` action) restores everything. A window reload is
-required after toggling.
-
-### ✍️ Inline Code Suggestions (Experimental)
-
-Ghost-text completions while typing, powered by the OpenCode gateway with **thinking forced off**:
-
-- Opt-in: `"opencodego.inlineSuggestions": true` (requires a window reload).
-- Model: `opencodego.inlineSuggestionsModel` — defaults to `qwen3.5-plus`, whose `enable_thinking=false` mode is a genuine no-reasoning path (measured ~1.5s TTFB, zero hidden reasoning). Reasoning models (e.g. `deepseek-v4-flash`) burn 100+ reasoning tokens even with thinking off and are not recommended.
-- Tuning knobs (all optional): `inlineSuggestionsDebounceMs` (300), `inlineSuggestionsTimeoutMs` (3000), `inlineSuggestionsMaxTokens` (128), `inlineSuggestionsPrefixLines` (10), `inlineSuggestionsSuffixChars` (300).
-- Requests are tiny (10 lines before the cursor + a short suffix by default), debounced 300ms, time out at 3s, and are aborted on the next keystroke.
-- The gateway exposes no FIM endpoint, so completions use fill-in-the-middle emulation with FIM tokens over `/chat/completions`.
-
-### 🛠️ Smart Routing & Reliability
-
-- **Native endpoint routing** per family (see [Models](#-models) table)
-- **Tool-calling** forwarded in correct format per endpoint (OpenAI `tool_calls` vs Anthropic `tool_use`)
-- **Sticky gateway headers** (`x-opencode-session`, `x-opencode-request`, `x-opencode-client`) for affinity
-- **Request & stream timeouts** — defaults 600s total / 120s idle; configurable
-- **Transient 5xx retry** — momentary gateway `502`/`503`/`504` and `Router.Unavailable` errors are retried up to 2× with exponential backoff + jitter
-- **`ground` tag filtering** — `opencodego.stripThinkTags` (`auto` strips MiniMax only, `always`, `never`)
-
-### 🔍 Diagnostics
-
-| Command                              | What it does                                                |
-| ------------------------------------ | ----------------------------------------------------------- |
-| `OpenCode Go: Diagnostics`           | Markdown report of all Go models + recent request summaries |
-| `OpenCode Zen: Diagnostics`          | Same for Zen                                                |
-| `OpenCode: Model Picker Diagnostics` | All registered models (Go + Zen + Copilot) side-by-side     |
-
-Provider diagnostics also include the VS Code/extension versions, extension host, workspace trust, Windows elevation level, installation paths, credential presence, and model-selection errors.
+1. In Copilot Chat, click the **model picker**
+2. Select an **OpenCode model** (e.g., `deepseek-v4-flash-free`)
+3. Type your message and press **Enter**
+4. 🎉 Done!
 
 ---
 
-## 🔧 Settings
+## 🖥️ Usage Tutorial
 
-| Setting                                   | Default                         | Description                                                                                                            |
-| ----------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `opencodego.apiBaseUrl`                   | `https://opencode.ai/zen/go/v1` | Base URL for a Go-compatible gateway; the extension appends the required API routes. Reload after changing.            |
-| `opencodezen.apiBaseUrl`                  | `https://opencode.ai/zen/v1`    | Base URL for a Zen-compatible gateway; the extension appends the required API routes. Reload after changing.           |
-| `opencodego.temperature`                  | `0.2`                           | Sampling temperature (`0`–`2`)                                                                                         |
-| `opencodego.maxTokens`                    | `0`                             | Max output token override (`0` = per-model max)                                                                        |
-| `opencodego.maxInputTokens`               | `0`                             | Context window override (`0` = per-model default)                                                                      |
-| `opencodego.debugReasoning`               | `false`                         | Log `reasoning_content` to Output panel                                                                                |
-| `opencodego.requestTimeoutSeconds`        | `600`                           | Total request timeout                                                                                                  |
-| `opencodego.streamIdleTimeoutSeconds`     | `120`                           | Cancel if stream goes idle                                                                                             |
-| `opencodego.showUsageStatusBar`           | `true`                          | Show usage summary in status bar                                                                                       |
-| `opencodego.showProviderPrefix`           | `true`                          | Include `OpenCode Go` / `OpenCode Zen` in model names                                                                  |
-| `opencodego.visionProxyWholeConversation` | `false`                         | Vision proxy: describe the whole conversation instead of only the message with a new image (more context, more tokens) |
-| `opencodego.freeOnly`                     | `true`                          | Zen: free models only. `false` = include paid                                                                          |
-| `opencodego.enabled`                      | `true`                          | Register the OpenCode Go provider. `false` removes it from Language Models & every picker (keys kept)                  |
-| `opencodezen.enabled`                     | `true`                          | Register the OpenCode Zen provider. `false` removes it from Language Models & every picker (keys kept)                 |
-| `opencodego.agentsWindow`                 | `true`                          | Expose agent-host model variants (`targetChatSessionType`) for the Agents window                                       |
-| `opencodego.showAgentModelsInManagePanel` | `false`                         | Show agent vendors in Manage Language Models panel                                                                     |
-| `opencodego.stripThinkTags`               | `"auto"`                        | Strip `<think>` tags (`never`/`auto`/`always`)                                                                         |
-| `opencodego.thinking.deepseek`            | `"off"`                         | `off`/`low`/`medium`/`high`/`max`                                                                                      |
-| `opencodego.thinking.glm`                 | `"off"`                         | `off`/`high`/`max`                                                                                                     |
-| `opencodego.thinking.kimi`                | `"off"`                         | `on`/`off`                                                                                                             |
-| `opencodego.thinking.minimax`             | `"off"`                         | `off`/`on`                                                                                                             |
-| `opencodego.thinking.mimo`                | `"off"`                         | `off`/`low`/`medium`/`high`                                                                                            |
-| `opencodego.thinking.qwen`                | `"off"`                         | `auto`/`on`/`off`                                                                                                      |
-| `opencodego.thinking.qwenBudget`          | `"auto"`                        | `auto`/`4096`/`16384`/`32768`/`81920`                                                                                  |
+### Chat with AI
 
-<details>
-<summary><b>📜 Full settings reference with descriptions</b></summary>
+Simply type in the Copilot Chat panel. The selected OpenCode model will respond with full markdown support.
 
-All settings live under the **OpenCode** namespace in VS Code Settings. Run **Preferences: Open Settings (UI)** and search `opencode`.
+### Use Agent Mode (Tool Calling)
 
-</details>
+OpenCode models support **full Agent Mode** — they can:
+
+- 📄 Read and edit files
+- 🔍 Search your codebase
+- 💻 Run terminal commands
+- 🧩 Use MCP tools
+
+Just describe what you want to do, and the model will use tools to accomplish it.
+
+### Switch Models
+
+Click the **model name** in the chat panel to switch between models at any time. You can switch between:
+
+- Free Zen models
+- Paid Zen models
+- Go subscription models
+- Regular Copilot models
+
+### Configure Thinking/Reasoning
+
+Different model families support reasoning controls:
+
+| Model Family | Setting | Options |
+|--------------|---------|---------|
+| DeepSeek | `opencodego.thinking.deepseek` | `off` / `low` / `medium` / `high` / `max` |
+| Qwen | `opencodego.thinking.qwen` | `auto` / `on` / `off` |
+| Kimi | `opencodego.thinking.kimi` | `on` / `off` |
+| MiniMax | `opencodego.thinking.minimax` | `on` / `off` |
+| MiMo | `opencodego.thinking.mimo` | `off` / `low` / `medium` / `high` |
+
+Run `OpenCode: Set Thinking Effort…` from the Command Palette to configure.
+
+### Track Your Usage
+
+- **Status bar** shows your Go subscription burn rate (5h / weekly / monthly)
+- Run `OpenCode Go: Show Usage Details` for a full breakdown
+- Click the status bar item to switch between Go profiles
+
+### Use Multiple API Keys
+
+You can add multiple Go accounts:
+
+1. Add a second key via **Language Models → Add Models…**
+2. The extension creates separate usage profiles
+3. Switch profiles from the status bar QuickPick
+
+### Vision Proxy (See Images)
+
+Text-only models can "see" images via a vision proxy:
+
+1. Run `OpenCode Go: Configure Vision Proxy`
+2. Select a vision-capable model
+3. Images in your chat will be described and sent to the text model
+
+### Manage Providers
+
+- `OpenCode Go: Remove/Re-add Provider` — hide/show Go from all pickers
+- `OpenCode Zen: Remove/Re-add Provider` — hide/show Zen from all pickers
+- Your API keys are preserved when you re-add
 
 ---
 
-## 🎛️ Commands
+## ⚙️ Key Settings
 
-The easiest way to manage your key is **Settings → Language Models** (gear ⚙). For advanced use, open the Command Palette (`Cmd/Ctrl+Shift+P`):
-
-| Command                                                   | Description                                                     |
-| --------------------------------------------------------- | --------------------------------------------------------------- |
-| `OpenCode Go: Manage Provider`                            | Test connection, refresh models, configure utility models       |
-| `OpenCode Go: Refresh Models`                             | Force a fresh model-list fetch (bypasses the Manage menu)       |
-| `OpenCode Go: Diagnostics`                                | Report of Go models + request history                           |
-| `OpenCode Zen: Manage Provider`                           | Test connection, refresh models, configure utility models       |
-| `OpenCode Zen: Refresh Models`                            | Force a fresh Zen model-list fetch (bypasses the Manage menu)   |
-| `OpenCode Zen: Diagnostics`                               | Report of Zen models + request history                          |
-| `OpenCode: Model Picker Diagnostics`                      | All registered models (Go + Zen + Copilot) side-by-side         |
-| `OpenCode: Configure Utility Models`                      | Open the VS Code settings for background utility tasks          |
-| `OpenCode: Set Thinking Effort…`                          | Per-family thinking mode picker                                 |
-| `OpenCode Go: Show Usage Details`                         | Detailed Go subscription usage breakdown                        |
-| `OpenCode Go: Remove/Re-add Provider in Language Models`  | Remove or restore OpenCode Go in Language Models & all pickers  |
-| `OpenCode Zen: Remove/Re-add Provider in Language Models` | Remove or restore OpenCode Zen in Language Models & all pickers |
-| `OpenCode Go: Configure Vision Proxy`                     | Pick a vision model so text-only models can "see" images        |
-| `OpenCode Go: Set Usage Targets…`                         | Edit 5h / weekly / monthly spent targets + monthly reset anchor |
-| `OpenCode Go: Show Usage Quick Pick`                      | Open the usage progress-bar QuickPick                           |
-| `OpenCode Go: Rename Active Profile`                      | Rename the active Go usage profile                              |
-| `OpenCode Go: Delete Profile`                             | Delete the active Go usage profile (with confirmation)          |
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| `opencodego.freeOnly` | `true` | Show only free Zen models |
+| `opencodego.temperature` | `0.2` | Sampling temperature |
+| `opencodego.maxTokens` | `0` | Max output tokens (0 = auto) |
+| `opencodego.requestTimeoutSeconds` | `600` | Request timeout |
+| `opencodego.agentsWindow` | `true` | Enable in Agents window |
+| `opencodego.stripThinkTags` | `auto` | Strip `<think>` tags |
 
 ---
 
 ## ❓ FAQ
 
 <details>
-<summary><b>Do I need Copilot Pro, Pro+, or Max?</b></summary>
+<summary><b>Do I need Copilot Pro?</b></summary>
 
-**No.** On supported VS Code versions, BYOK chat works without a Copilot plan and without signing in to GitHub. Add OpenCode from **Chat: Manage Language Models** and select a model in Chat. Requests are billed only by OpenCode and do not consume Copilot requests.
-
-Inline suggestions, next-edit suggestions, semantic search, and embedding-backed features still require GitHub/Copilot support. This extension provides chat, agent tool calls, and utility-model access; it does not replace standard Copilot autocomplete.
+**No.** BYOK chat works without a GitHub sign-in or Copilot plan. You only need VS Code 1.125+.
 
 </details>
 
 <details>
-<summary><b>Is it really free? What's the catch?</b></summary>
+<summary><b>Is it really free?</b></summary>
 
-**OpenCode Zen** offers **rotating free models** — no balance required. Currently free: Big Pickle, DeepSeek V4 Flash Free, MiMo-V2.5 Free, Hy3 Free, Laguna S 2.1 Free, Ling-3.0-tiny Free, Nemotron 3 Ultra Free, Nemotron 3.5 Lightning Free (all limited-time, per the OpenCode docs). Without a balance, rate limits are low. Adding $20+ to your Zen balance significantly improves rate limits on free models. Paid Zen models (Claude Opus, GPT-5.6, Gemini, etc.) require adding a payment method — they're pay-as-you-go.
-
-**OpenCode Go** is a **subscription** — **$10/mo** ($5 first month promo) — with generous usage limits (5h/$12, weekly/$30, monthly/$60). It unlocks curated open models like DeepSeek V4 Pro, Kimi K3, GLM-5.2, Qwen3.8 Max, MiMo V2.5 Pro. When you hit the limit, you can continue using the free Zen models.
-
-**This extension is free and open source** — you never pay us. You pay OpenCode directly (or nothing, on Zen free).
-
-</details>
-
-<details>
-<summary><b>Does Agent Mode / tool-calling work?</b></summary>
-
-**Yes — fully.** The extension forwards VS Code tool schemas in the correct format for each endpoint (OpenAI `tool_calls` or Anthropic `tool_use`). Copilot Agent can read files, search, edit, and run terminal commands through any OpenCode model.
-
-</details>
-
-<details>
-<summary><b>Where is my API key stored?</b></summary>
-
-In your VS Code **language-models configuration** — add it via **Chat: Manage Language Models → Add Models… → OpenCode Go / OpenCode Zen**. VS Code stores the key in its encrypted language-models storage, it never leaves your machine, and it is only sent to `opencode.ai`.
+**Yes**, with OpenCode Zen free models. No balance required. Rate limits are low without a balance — adding $20+ improves them significantly.
 
 </details>
 
 <details>
 <summary><b>Can I use Go and Zen at the same time?</b></summary>
 
-**Yes.** They're separate provider groups. Add both via **Language Models → Add Models…**, enter each key separately, and switch between them from the chat model picker anytime.
+**Yes!** They're separate provider groups. Add both via Language Models → Add Models, and switch between them in the picker.
 
 </details>
 
 <details>
-<summary><b>Can this import models from a local <code>opencode serve</code> instance?</b></summary>
+<summary><b>Does Agent Mode work?</b></summary>
 
-Not safely through the VS Code language-model provider contract yet. `opencode serve` exposes OpenCode sessions and agents, whose tools execute inside OpenCode, rather than a Chat Completions, Responses, or Messages inference endpoint that can return VS Code tool calls. Registering only its model list would produce entries that lose Copilot's tool loop and permission UI.
-
-For a local OpenAI/Anthropic-compatible inference server, use VS Code's **Custom Endpoint** provider directly. Native OpenCode-server support is tracked in [#88](https://github.com/ltmoerdani/opencode-copilot-chat/issues/88).
-
-</details>
-
-<details>
-<summary><b>What should I include when the extension fails in an elevated/admin VS Code?</b></summary>
-
-Run `OpenCode Go: Diagnostics` or `OpenCode Zen: Diagnostics` and attach the **Runtime** section plus the failing request summary. It identifies whether the elevated launch selected a different VS Code binary, extension installation, host, workspace trust state, or Windows integrity level. The extension requires VS Code 1.125 or newer.
-
-</details>
-
-<details>
-<summary><b>A model shows in Language Models but not the chat picker — why?</b></summary>
-
-Hover its row in the **Language Models** view and click the **eye icon (👁)** to toggle visibility.
-
-</details>
-
-<details>
-<summary><b>Tool calls loop forever on Qwen — help?</b></summary>
-
-Known issue with `qwen3.6-plus-free` on broad agent tasks (see [issue #1](./docs/issues/01-20260515-qwen36-tool-call-loop.md)). Workaround: set `opencodego.thinking.qwen: "off"` and use a narrower task scope, or switch to a paid Qwen model.
-
-</details>
-
-<details>
-<summary><b>How do I use OpenCode models in the Agents window (Copilot CLI)?</b></summary>
-
-Agent models are enabled by default (`opencodego.agentsWindow: true`), and the extension auto-enables the two VS Code core settings they need (`chat.agentHost.byokModels.enabled` and `extensions.supportAgentsWindow`) on first activation — then offers a **Reload Now** button.
-
-After reloading, open the **Agents window**, start a Copilot CLI session, and pick any OpenCode model from the picker. Only if you set `opencodego.autoEnableAgentsWindow: false` do you need to configure those settings manually. See the [Agents Window section](#-agents-window-copilot-cli-support) above for details.
-
-</details>
-
-<details>
-<summary><b>How do I report a bug or request a model?</b></summary>
-
-[Open an issue](https://github.com/ltmoerdani/opencode-copilot-chat/issues/new/choose) — pick the Bug Report or Feature Request template. Include the diagnostics report (`OpenCode Go: Diagnostics` or `OpenCode Zen: Diagnostics`).
+**Yes — fully.** Tool-calling works natively with all OpenCode models.
 
 </details>
 
 ---
 
-## 🏗️ Architecture
+## 🔗 Links
 
-```mermaid
-flowchart LR
-    A[VS Code Copilot Chat] -->|model picker| B{Which vendor?}
-    B -->|Copilot| C[GitHub models]
-    B -->|OpenCode Go| D[Go API Key]
-    B -->|OpenCode Zen| E[Zen API Key]
-
-    D --> F[Smart Router]
-    E --> F
-
-    F -->|GPT| G[" /responses "]
-    F -->|Gemini| H[" :streamGenerateContent "]
-    F -->|Claude + MiniMax| I[" /messages "]
-    F -->|Qwen/DeepSeek/GLM/Kimi/MiMo| J[" /chat/completions "]
-
-    G & H & I & J --> K[opencode.ai gateway]
-    K --> L[SSE Stream]
-    L -->|tool_calls / tool_use| A
-    L -->|usage DataPart| M[Status Bar]
-    L -->|context hook| N[Context Widget]
-```
-
-See [`docs/architecture/`](./docs/architecture/) for the full provider architecture, routing, and metadata resolution docs.
+- 📦 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat)
+- 🐛 [Report Bugs](https://github.com/techwiz37/copi-code/issues)
+- 💬 [Discussions](https://github.com/techwiz37/copi-code/discussions)
+- 📖 [Original Repo](https://github.com/ltmoerdani/opencode-copilot-chat)
 
 ---
-
-## 🤝 Contributing
-
-Contributions welcome! Whether it's a typo fix, new model support, or a screenshot — every PR counts.
-
-📋 See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for guidelines.
-💬 Discussions: [GitHub Discussions](https://github.com/ltmoerdani/opencode-copilot-chat/discussions)
-🐞 Bugs: [Issue Tracker](https://github.com/ltmoerdani/opencode-copilot-chat/issues)
-
-### Development
-
-```bash
-npm install      # install deps
-npm run compile  # build TypeScript
-npm run watch    # watch mode
-npm run package  # build .vsix
-```
-
-Press `F5` in VS Code to launch an **Extension Development Host**.
-
----
-
-## 📈 Roadmap
-
-- [x] 🎥 Demo GIF + screenshots
-- [x] 📦 Publish to VS Code Marketplace
-- [x] 📊 Usage panel (status bar + webview)
-- [ ] 🌐 GitHub Pages landing page
-- [ ] 🏷️ Verified publisher badge
-- [ ] 🔔 Webhook for new OpenCode models
-- [ ] 🎨 Custom model aliases / favorites
-- [ ] 🌍 i18n (id, zh, ja)
-
-> Have an idea? [Start a discussion](https://github.com/ltmoerdani/opencode-copilot-chat/discussions/new) or [open a feature request](https://github.com/ltmoerdani/opencode-copilot-chat/issues/new?labels=enhancement&template=feature_request.md).
-
----
-
-## ⭐ Star History
-
-<p align="center">
-  <a href="https://github.com/ltmoerdani/opencode-copilot-chat">
-    <img src="https://img.shields.io/github/stars/ltmoerdani/opencode-copilot-chat?style=social" alt="GitHub stars" />
-  </a>
-  &nbsp;👆 <b>Star this repo if it saved you money or unlocked a model you needed!</b>
-</p>
-
-<a href="https://star-history.com/#ltmoerdani/opencode-copilot-chat&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ltmoerdani/opencode-copilot-chat&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ltmoerdani/opencode-copilot-chat&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ltmoerdani/opencode-copilot-chat&type=Date" />
- </picture>
-</a>
-
-> **ℹ️ Note:** GitHub [restricts the stargazers API](https://github.blog/changelog/2026-06-30-upcoming-access-restrictions-to-public-api-endpoints-and-ui-views/) (since June 30, 2026) to a repository's own **admins and collaborators**. The chart above only renders after you add a GitHub Access Token on [star-history.com](https://www.star-history.com/blog/how-to-use-github-star-history#how-to-add-your-github-access-token) — use a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with **Metadata → Read-only** + **Contents → Read and write**, or a [classic token](https://github.com/settings/tokens/new?scopes=public_repo&description=star-history) with the `public_repo` scope.
-
----
-
-## 💬 Community
-
-[![GitHub Discussions](https://img.shields.io/badge/Discussions-Ask%20questions-blue?logo=github)](https://github.com/ltmoerdani/opencode-copilot-chat/discussions)
-[![Issues](https://img.shields.io/badge/Issues-Report%20bugs-red?logo=github)](https://github.com/ltmoerdani/opencode-copilot-chat/issues)
-[![X / Twitter](https://img.shields.io/badge/X-Share-orange?logo=x)](https://twitter.com/intent/tweet?text=Using%2030%2B%20AI%20models%20in%20GitHub%20Copilot%20Chat%20for%20free%20with%20BYOK!&url=https://github.com/ltmoerdani/opencode-copilot-chat&hashtags=vscode,copilot,ai,byok,opencode)
-[![Reddit](https://img.shields.io/badge/Reddit-Share-orange?logo=reddit)](https://www.reddit.com/submit?url=https://github.com/ltmoerdani/opencode-copilot-chat&title=OpenCode%20for%20Copilot%20Chat)
-
-**If this saves you money or unlocks a model you needed — ⭐ star the repo and share it!**
-
----
-
-## 📄 License
-
-[MIT](./LICENSE) © 2026 [ltmoerdani](https://github.com/ltmoerdani)
-
-OpenCode is a trademark of [opencode.ai](https://opencode.ai). This project is independent and not affiliated with GitHub, Microsoft, Anthropic, OpenAI, Google, or any model provider.
 
 <div align="center">
 
-**[⬆ Back to top](#-opencode-for-github-copilot-chat)**
+**[⬆ Back to top](#-quick-start-tutorial)** · **[🇮🇩 Bahasa Indonesia ↓](#-panduan-mulai-cepat)**
+
+</div>
+
+---
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- INDONESIAN SECTION                                                     -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<a id="-panduan-mulai-cepat"></a>
+
+# 🇮🇩 Panduan Mulai Cepat
+
+Panduan ini akan membantu kamu menginstal, mengatur, dan menggunakan **OpenCode for GitHub Copilot Chat** langkah demi langkah.
+
+---
+
+## 📋 Persyaratan
+
+| Persyaratan | Minimum | Catatan |
+|-------------|---------|---------|
+| **VS Code** | 1.125+ | Unduh di [code.visualstudio.com](https://code.visualstudio.com/) |
+| **Internet** | Wajib | Untuk pembuatan API key dan pengambilan model |
+| **Akun GitHub** | Tidak wajib | BYOK bisa dipakai tanpa login GitHub |
+
+---
+
+## Langkah 1 — Instal Ekstensi
+
+1. Buka **VS Code**
+2. Buka **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`)
+3. Cari **"OpenCode for Copilot Chat"**
+4. Klik **Install**
+
+Atau instal langsung dari [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat).
+
+---
+
+## Langkah 2 — Dapatkan API Key
+
+### Opsi A: Model Gratis (OpenCode Zen) — $0
+
+1. Buka **[opencode.ai](https://opencode.ai)**
+2. Daftar / Masuk
+3. Buka bagian **API Keys**
+4. Klik **Create Key** dan salin key-nya
+
+**Model gratis yang tersedia:**
+
+| Model | Tipe |
+|-------|------|
+| `big-pickle` | Model stealth |
+| `deepseek-v4-flash-free` | DeepSeek |
+| `mimo-v2.5-free` | Xiaomi |
+| `hy3-free` | — |
+| `laguna-s-2.1-free` | — |
+| `nemotron-3-ultra-free` | NVIDIA |
+
+> 💡 **Tips:** Isi saldo Zen $20+ untuk meningkatkan rate limit model gratis.
+
+### Opsi B: Model Berbayar (OpenCode Zen) — Bayar pakai
+
+1. Tambahkan metode pembayaran di [opencode.ai](https://opencode.ai)
+2. Isi saldo akunmu
+3. Gunakan API key yang sama
+
+**Membuka akses:** Claude Opus 5, GPT-5.6, Gemini 3.6, dan 20+ model lainnya.
+
+### Opsi C: Berlangganan (OpenCode Go) — $10/bulan
+
+1. Berlangganan di **[opencode.ai/go](https://opencode.ai)**
+2. Salin **API key Go** milikmu
+
+**Termasuk:** DeepSeek V4 Pro, Kimi K3, GLM-5.2, Qwen3.8 Max, MiMo V2.5 Pro dengan batas penggunaan yang cukup besar.
+
+---
+
+## Langkah 3 — Tambahkan API Key ke VS Code
+
+1. Buka **Copilot Chat** (`Ctrl+Shift+I` / `Cmd+Shift+I`)
+2. Klik **model picker** (nama model saat ini di bagian atas)
+3. Klik **"Add Models…"**
+4. Pilih **OpenCode Go** atau **OpenCode Zen**
+5. Tekan **Enter** untuk menerima nama group default
+6. **Tempel API key** kamu saat diminta
+7. **Pilih model** yang ingin diaktifkan
+8. Klik **Done**
+
+---
+
+## Langkah 4 — Mulai Chatting!
+
+1. Di Copilot Chat, klik **model picker**
+2. Pilih **model OpenCode** (contoh: `deepseek-v4-flash-free`)
+3. Ketik pesanmu dan tekan **Enter**
+4. 🎉 Selesai!
+
+---
+
+## 🖥️ Panduan Penggunaan
+
+### Chat dengan AI
+
+Cukup ketik di panel Copilot Chat. Model OpenCode yang dipilih akan merespons dengan dukungan markdown penuh.
+
+### Gunakan Agent Mode (Tool Calling)
+
+Model OpenCode mendukung **Agent Mode penuh** — mereka bisa:
+
+- 📄 Membaca dan mengedit file
+- 🔍 Mencari di codebase
+- 💻 Menjalankan perintah terminal
+- 🧩 Menggunakan tools MCP
+
+Cukup jelaskan apa yang ingin dilakukan, dan model akan menggunakan tools untuk menyelesaikannya.
+
+### Ganti Model
+
+Klik **nama model** di panel chat untuk berganti model kapan saja. Kamu bisa berpindah antara:
+
+- Model Zen gratis
+- Model Zen berbayar
+- Model berlangganan Go
+- Model Copilot biasa
+
+### Atur Thinking/Reasoning
+
+Berbagai model mendukung kontrol reasoning:
+
+| Model Family | Setting | Opsi |
+|--------------|---------|------|
+| DeepSeek | `opencodego.thinking.deepseek` | `off` / `low` / `medium` / `high` / `max` |
+| Qwen | `opencodego.thinking.qwen` | `auto` / `on` / `off` |
+| Kimi | `opencodego.thinking.kimi` | `on` / `off` |
+| MiniMax | `opencodego.thinking.minimax` | `on` / `off` |
+| MiMo | `opencodego.thinking.mimo` | `off` / `low` / `medium` / `high` |
+
+Jalankan `OpenCode: Set Thinking Effort…` dari Command Palette untuk mengatur.
+
+### Pantau Penggunaan
+
+- **Status bar** menunjukkan laju penggunaan langganan Go (5h / mingguan / bulanan)
+- Jalankan `OpenCode Go: Show Usage Details` untuk rincian lengkap
+- Klik item status bar untuk beralih antar profil Go
+
+### Gunakan Banyak API Key
+
+Kamu bisa menambah beberapa akun Go:
+
+1. Tambah key kedua via **Language Models → Add Models…**
+2. Ekstensi akan membuat profil penggunaan terpisah
+3. Ganti profil dari QuickPick status bar
+
+### Vision Proxy (Lihat Gambar)
+
+Model teks-only bisa "melihat" gambar via vision proxy:
+
+1. Jalankan `OpenCode Go: Configure Vision Proxy`
+2. Pilih model yang mendukung vision
+3. Gambar di chat akan dideskripsikan dan dikirim ke model teks
+
+### Kelola Provider
+
+- `OpenCode Go: Remove/Re-add Provider` — sembunyikan/tampilkan Go dari semua picker
+- `OpenCode Zen: Remove/Re-add Provider` — sembunyikan/tampilkan Zen dari semua picker
+- API key tetap tersimpan saat kamu menambah ulang
+
+---
+
+## ⚙️ Pengaturan Penting
+
+| Pengaturan | Default | Fungsi |
+|-----------|---------|--------|
+| `opencodego.freeOnly` | `true` | Tampilkan hanya model Zen gratis |
+| `opencodego.temperature` | `0.2` | Suhu sampling |
+| `opencodego.maxTokens` | `0` | Maks token output (0 = otomatis) |
+| `opencodego.requestTimeoutSeconds` | `600` | Batas waktu request |
+| `opencodego.agentsWindow` | `true` | Aktifkan di Agents window |
+| `opencodego.stripThinkTags` | `auto` | Hapus tag `<think>` |
+
+---
+
+## ❓ Tanya Jawab
+
+<details>
+<summary><b>Apakah saya butuh Copilot Pro?</b></summary>
+
+**Tidak.** Chat BYOK bisa dipakai tanpa login GitHub atau berlangganan Copilot. Yang kamu butuhkan hanya VS Code 1.125+.
+
+</details>
+
+<details>
+<summary><b>Apakah benar-benar gratis?</b></summary>
+
+**Ya**, dengan model gratis OpenCode Zen. Tidak perlu saldo. Rate limit rendah tanpa saldo — tambah $20+ untuk meningkatkannya secara signifikan.
+
+</details>
+
+<details>
+<summary><b>Bisakah pakai Go dan Zen sekaligus?</b></summary>
+
+**Bisa!** Mereka adalah grup provider terpisah. Tambahkan keduanya via Language Models → Add Models, dan beralih di picker.
+
+</details>
+
+<details>
+<summary><b>Apakah Agent Mode berfungsi?</b></summary>
+
+**Ya — sepenuhnya.** Tool-calling berfungsi natif dengan semua model OpenCode.
+
+</details>
+
+---
+
+## 🔗 Tautan
+
+- 📦 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ltmoerdani.opencode-copilot-chat)
+- 🐛 [Lapor Bug](https://github.com/techwiz37/copi-code/issues)
+- 💬 [Diskusi](https://github.com/techwiz37/copi-code/discussions)
+- 📖 [Repo Asli](https://github.com/ltmoerdani/opencode-copilot-chat)
+
+---
+
+<div align="center">
+
+**[⬆ Kembali ke atas](#-panduan-mulai-cepat)** · **[🇬🇧 English ↑](#-quick-start-tutorial)**
+
+---
+
+[MIT](./LICENSE) © 2026
+
+OpenCode is a trademark of [opencode.ai](https://opencode.ai). This project is independent and not affiliated with GitHub, Microsoft, Anthropic, OpenAI, Google, or any model provider.
 
 </div>
