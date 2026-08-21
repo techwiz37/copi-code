@@ -128,14 +128,13 @@ Multi Agent adalah ekstensi VS Code yang menambahkan **30+ model AI** ke model p
 
 ## Menambahkan API Key ke VS Code
 
-1. Buka **Copilot Chat** (`Ctrl+Shift+I` / `Cmd+Shift+I`)
-2. Klik **model picker** (nama model saat ini di bagian atas)
-3. Klik **"Add Modelsâ€¦"**
-4. Pilih **OpenCode Go** atau **OpenCode Zen**
-5. Tekan **Enter** untuk menerima nama group default
-6. **Tempel API key** kamu saat diminta
-7. **Pilih model** yang ingin diaktifkan
-8. Klik **Done**
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P` untuk buka **Command Palette**
+2. Ketik **"Add Profile"** lalu pilih **"Multi Agent • Add Profile OpenCode Go"**
+3. **Masukkan nama profil** (contoh: Pribadi, Kerja, Tim A)
+4. **Tempel API key** kamu saat diminta
+5. ✅ Selesai! Model **dimuat otomatis** — tidak perlu pilih manual
+
+> 💡 Ekstensi akan memvalidasi key dan mengambil semua model yang tersedia dalam satu langkah.
 
 ---
 
@@ -204,14 +203,13 @@ Ekstensi ini mendukung **multi-profile** â€” kamu bisa punya beberapa akun 
 
 Setiap API key baru yang ditambahkan akan otomatis membuat profil baru:
 
-1. Buka **Language Models** (ikon Manage di sidebar Copilot, atau `Ctrl+Shift+I` â†’ ikon gear)
-2. Klik **Add Modelsâ€¦**
-3. Pilih **OpenCode Go** atau **OpenCode Zen**
-4. Tempel **API key baru** dari akun berbeda
-5. Pilih model yang ingin diaktifkan
-6. Klik **Done**
+1. Tekan `Ctrl+Shift+P` / `Cmd+Shift+P` untuk buka **Command Palette**
+2. Ketik **"Add Profile"** lalu pilih **"Multi Agent • Add Profile OpenCode Go"**
+3. **Masukkan nama profil** (contoh: Pribadi, Kerja, Tim A)
+4. **Tempel API key baru** dari akun berbeda
+5. ✅ Selesai! Model **dimuat otomatis**
 
-> Profil baru bernama otomatis ("Profile 1", "Profile 2", dst) dan mulai melacak penggunaan secara independen.
+> Profil baru mulai melacak penggunaan secara independen.
 
 #### Ganti Profil
 
@@ -300,7 +298,7 @@ Model teks-only bisa "melihat" gambar melalui vision proxy:
 <details>
 <summary><b>Bisakah pakai Go dan Zen sekaligus?</b></summary>
 
-**Bisa!** Mereka adalah grup provider terpisah. Tambahkan keduanya via Language Models â†’ Add Models, dan beralih di picker.
+**Bisa!** Mereka adalah grup provider terpisah. Tambahkan keduanya via Command Palette → "Add Profile", dan beralih di picker.
 </details>
 
 <details>
@@ -314,7 +312,7 @@ Model teks-only bisa "melihat" gambar melalui vision proxy:
 
 Lihat bagian **[Manajemen Profil](#manajemen-profil-multi-akun)** di atas. Ringkasnya:
 
-- **Tambah:** Tambah API key baru via Language Models â†’ Add Models
+- **Tambah:** Command Palette → "Add Profile" → masukkan nama → tempel key → model dimuat otomatis
 - **Ganti:** Klik indikator penggunaan di status bar â†’ pilih profil
 - **Ganti nama:** `OpenCode Go: Rename Active Profile`
 - **Hapus:** `OpenCode Go: Delete Profile`

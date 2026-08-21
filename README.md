@@ -128,14 +128,13 @@ Multi Agent is a VS Code extension that adds **30+ AI models** to the Copilot Ch
 
 ## Adding the API Key to VS Code
 
-1. Open **Copilot Chat** (`Ctrl+Shift+I` / `Cmd+Shift+I`)
-2. Click the **model picker** (current model name at the top)
-3. Click **"Add Models…"**
-4. Select **OpenCode Go** or **OpenCode Zen**
-5. Press **Enter** to accept the default group name
-6. **Paste your API key** when prompted
-7. **Select the models** you want enabled
-8. Click **Done**
+1. Press `Ctrl+Shift+P` / `Cmd+Shift+P` to open the **Command Palette**
+2. Type **"Add Profile"** and select **"Multi Agent • Add Profile OpenCode Go"**
+3. **Enter a profile name** (e.g. Personal, Work, Team A)
+4. **Paste your API key** when prompted
+5. ✅ Done! Models are **loaded automatically** — no manual selection needed
+
+> 💡 The extension validates your key and fetches all available models in one step.
 
 ---
 
@@ -204,14 +203,13 @@ This extension supports **multi-profile** — you can have multiple Go/Zen accou
 
 Each new API key automatically creates a new profile:
 
-1. Open **Language Models** (Manage icon in Copilot sidebar, or `Ctrl+Shift+I` → gear icon)
-2. Click **Add Models…**
-3. Select **OpenCode Go** or **OpenCode Zen**
-4. Paste a **new API key** from a different account
-5. Select the models you want enabled
-6. Click **Done**
+1. Press `Ctrl+Shift+P` / `Cmd+Shift+P` to open the **Command Palette**
+2. Type **"Add Profile"** and select **"Multi Agent • Add Profile OpenCode Go"**
+3. **Enter a profile name** (e.g. Personal, Work, Team A)
+4. **Paste a new API key** from a different account
+5. ✅ Done! Models are **loaded automatically**
 
-> The new profile is auto-named ("Profile 1", "Profile 2", etc.) and starts tracking usage independently.
+> The new profile starts tracking usage independently.
 
 #### Switch Profiles
 
@@ -300,7 +298,7 @@ Text-only models can "see" images via a vision proxy:
 <details>
 <summary><b>Can I use Go and Zen at the same time?</b></summary>
 
-**Yes!** They are separate provider groups. Add both via Language Models → Add Models, and switch between them in the picker.
+**Yes!** They are separate provider groups. Add both via Command Palette → "Add Profile", and switch between them in the picker.
 </details>
 
 <details>
@@ -314,7 +312,7 @@ Text-only models can "see" images via a vision proxy:
 
 See the **[Profile Management](#profile-management-multi-account)** section above. In short:
 
-- **Add:** Add a new API key via Language Models → Add Models
+- **Add:** Command Palette → "Add Profile" → enter name → paste key → models load automatically
 - **Switch:** Click status bar usage indicator → pick profile
 - **Rename:** `OpenCode Go: Rename Active Profile`
 - **Delete:** `OpenCode Go: Delete Profile`
